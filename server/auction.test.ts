@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { players, teams } from '../shared/index'
 import { Auction, maxAllowedBid, nextBid } from './auction'
+import {retained} from '../shared/squads'
+function fixture(t:Team){
+  const base=retained(t.code)
+  return {...t,squad:Array.from({length:t.players},(_,i)=>({...base[i%base.length],isOverseas:i<8-t.overseasSlots}))}
+}
 import type { Team } from '../shared/types'
 
 const player = { ...players[0], reservePriceLakh: 30 }
 function open(team: Partial<Team> = {}, overseas = true) {
-  const a = new Auction([{ ...player, isOverseas: overseas }], [{ ...teams[0], ...team }, teams[1]])
+  const a = new Auction([{ ...player, isOverseas: overseas }], [fixture({ ...teams[0], ...team }), teams[1]])
   a.start()
   a.advance()
   if(a.previewing)a.skipPreview()
@@ -58,7 +63,7 @@ describe('budgets and squads', () => {
     expect(a.snapshot().teams[0]).toMatchObject({ overseasPlayers: 8, purseLakh: 0 })
   })
   it('charges only the winner exactly once and enforces the last overseas slot', () => {
-    const a = new Auction([player,players[1]], [teams[0],{ ...teams[1], overseasSlots: 1 }])
+    const a = new Auction([player,players[1]], [teams[0],fixture({ ...teams[1], overseasSlots: 1 })])
     a.start()
     a.advance()
     if(a.previewing)a.skipPreview()
@@ -134,13 +139,13 @@ describe('clock and controls', () => {
     expect(a.snapshot().phase).toBe('COMPLETE')
     expect(a.history().at(-1)).toMatchObject({ type:'SOLD', round:'accelerated' })
   })
-  it('runs all 282 lots twice in order with 38 set breaks and one retry break', () => {
+  it('runs all 281 lots twice in order with 38 set breaks and one retry break', () => {
     const a = new Auction([...players].reverse(), teams)
     expect(a.snapshot().phase).toBe('LOBBY')
     a.start()
     expect(a.snapshot().phase).toBe('LIVE')
     let breaks = 0
-    for (let i=0; i<564; i++) {
+    for (let i=0; i<562; i++) {
       a.advance()
       if(a.previewing)a.skipPreview()
       if (a.snapshot().phase === 'BREAK') {
@@ -202,7 +207,7 @@ describe('stats review',()=>{
     expect(a.snapshot()).toMatchObject({phase:'LOT_ACTIVE',remainingMs:19850})
   })
   it('respects uncapped timing, pause, speed, host settings and skip',()=>{
-    const a=new Auction([players[31]],teams)
+    const a=new Auction([players[30]],teams)
     a.start()
     a.advance()
     expect(a.snapshot().remainingMs).toBe(10000)
@@ -220,28 +225,28 @@ describe('stats review',()=>{
   })
 })
 describe('shortened auction',()=>{
-  const talent={...players[31],capStatus:'Uncapped' as const}
+  const talent={...players[30],capStatus:'Uncapped' as const}
   it('settles a leading uncapped bid and drops future uncapped lots and retries',()=>{
-    const a=new Auction([talent,players[32],players[33],players[71]],teams)
+    const a=new Auction([talent,players[31],players[32],players[70]],teams)
     a.start()
     a.advance()
     a.skip()
     a.advance()
     a.skipPreview()
-    a.bid('MI',players[32].reservePriceLakh)
+    a.bid('MI',players[31].reservePriceLakh)
     a.skipUncapped()
     expect(a.snapshot()).toMatchObject({phase:'SOLD',omitUncapped:true,upcoming:[72]})
     a.advance()
     expect(a.snapshot().phase).toBe('BREAK')
     a.advance()
     a.skipPreview()
-    a.bid('LSG',players[71].reservePriceLakh)
+    a.bid('LSG',players[70].reservePriceLakh)
     a.skip()
     a.advance()
     expect(a.snapshot().phase).toBe('COMPLETE')
   })
   it('keeps capped retries when filtering from a set break',()=>{
-    const a=new Auction([players[0],talent,players[71]],teams)
+    const a=new Auction([players[0],talent,players[70]],teams)
     a.start()
     a.advance()
     a.skip()
@@ -253,4 +258,22 @@ describe('shortened auction',()=>{
     a.advance()
     expect(a.snapshot()).toMatchObject({round:'accelerated',player:{listNo:1},upcoming:[72]})
   })
+})
+
+it('seeds DC, skips withdrawals and settles once into an isolated snapshot',()=>{
+  const a=new Auction(players,teams)
+  const dc=()=>a.snapshot().teams.find(t=>t.code==='DC')!
+  expect(players).toHaveLength(281)
+  expect(players.some(p=>p.listNo===3)).toBe(false)
+  expect(dc().squad).toHaveLength(16)
+  expect(dc().overseasPlayers).toBe(4)
+  a.start();a.advance();a.skipPreview()
+  a.bid('DC',200);a.skip()
+  expect(dc().squad.at(-1)).toMatchObject({source:'auction',priceLakh:200,listNo:1})
+  expect(dc()).toMatchObject({players:17,slots:8,purseLakh:3750,overseasPlayers:5})
+  dc().squad.pop()
+  expect(dc().squad).toHaveLength(17)
+  for(const team of a.snapshot().teams){
+    expect(team.squad.filter(p=>p.source==='retained'&&p.isOverseas)).toHaveLength(8-teams.find(t=>t.code===team.code)!.overseasSlots)
+  }
 })

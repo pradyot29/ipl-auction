@@ -15,16 +15,16 @@ it('requires a cricket biography and matching birth date',()=>{
 it('separates all T20s from international caps',()=>{
   expect(parseBox('|column1=T20I\n|matches1=16\n|column2=[[Twenty20 cricket|T20]]\n|matches2=60\n|runs2=1,296')).toMatchObject({matches:60,runs:1296})
 })
-it('ships 282 distinct local stat records and credit metadata for every cached JPEG',()=>{
+it('ships 281 distinct local stat records and credit metadata for every cached JPEG',()=>{
   const keys=players.map(slug)
-  expect(new Set(keys).size).toBe(282)
-  expect(Object.keys(data).sort()).toEqual([...keys].sort())
+  expect(new Set(keys).size).toBe(281)
+  expect(Object.keys(data)).toEqual(expect.arrayContaining(keys))
   for(const x of Object.values(data) as Stats[]){
     expect(x.recent?.length??0).toBeLessThanOrEqual(5)
     expect(['none','partial','full']).toContain(x.confidence)
   }
   for(const [key,meta] of Object.entries(photos) as [string,Photo][]){
-    expect(keys).toContain(key)
+    expect(Object.keys(data)).toContain(key)
     expect(meta.credit&&meta.license&&meta.source).toBeTruthy()
     expect(readFileSync('client/public/players/'+key+'.jpg').readUInt16BE(0)).toBe(0xffd8)
   }

@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import type {State} from '../../shared/protocol'
 import {money,setName} from './format'
-import pool from '../../shared/data/players.json'
+import {players as pool} from '../../shared/index'
 
 let ctx:AudioContext|undefined, output:GainNode, crowd:GainNode
 let level=Number(localStorage.getItem('ipl-volume')??.45)

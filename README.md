@@ -18,7 +18,7 @@ The six PDF pages in resources supply players.json. Dates use DD/MM/YYYY and age
 
 To regenerate with Python 3.10+ in a virtual environment, run `python -m pip install pdfplumber==0.11.11`, then `python scripts/parse.py` and `npm run summary`. Python is unnecessary for hosting.
 
-Teams use the supplied purse and slot figures. Amounts are integer lakh (100 per crore). Edit LSG overseasSlots in shared/data/teams.json to change the assumed four slots. Color pairs follow [Tightknit](https://tightknit.ai/team-colors/ipl/), which marks RCB approximate.
+Amounts are integer lakh. PBKS starts with 2560 lakh after restoring Marco Jansen’s salary. LSG starts with 5085 after restoring Mitchell Marsh’s salary.
 
 ## Auction engine
 
@@ -48,7 +48,7 @@ Run `npm test -- server/rooms.test.ts` for the loopback integration test. It use
 
 Run `npm run simulate` for 20 complete fast-mode auctions using seed 2027. Add `-- --details` for all 200 team results. The simulation advances a virtual clock directly to bids and expiry, using the same BotDesk, Auction and input files as live rooms. Mean prices exclude unsold lots. A dash indicates no sales. The top ten ranks individual transactions across runs, so a player can appear more than once.
 
-Edit profiles in server/bots.ts to adjust aggression, bluff frequency and starting needs. These needs are scenario assumptions because the resource files omit retained rosters. Pace and spin come from bowling style. Young or left-handed batters and left-handed all-rounders are proxy finishers because batting position is missing. Purchases remove corresponding needs, including human purchases before bot replacement.
+Edit aggression and bluff frequency in server/bots.ts. Squad needs come from shared/squads.ts.
 
 The room shares a scouting signal across franchises, then applies individual opinions, role fit, budget and personality. A team keeps one bid ceiling per lot. Ordinary reaction times are 0.8–4 seconds. A late entry deliberately waits longer. Bluffs change timing only. No phantom bids are submitted. The model is tuned for gameplay and does not predict real auction prices.
 
@@ -89,7 +89,7 @@ In the lobby, open Shortlist to search or star players. This private list is sto
 
 Skip player closes the lot and honors a current bid. Skip all uncapped players is permanent for the room. It settles any current uncapped lot and removes remaining uncapped players from both rounds, including previous unsold retries. Capped and associate players are unaffected. Shortening an auction can leave teams below 18.
 
-Standings combine the [IPL retention announcement](https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced) with [the reported withdrawals and trade](https://www.cricbuzz.com/cricket-news/141290/pbks-purse-up-to-inr-24.6-cr-after-jansen-withdrawal-shedge-trade). Starting budgets follow the supplied game configuration. Role groupings are estimates, editable in shared/data/retained.json. The balance score sums the overlap of actual and target role shares and rounds to 100 points. Best squad requires 18 players. Auction MVP goes to the highest purchase price, including ties. Buy assessments compare percentage premiums above reserve, not performance. Download each final squad as a local PNG from the results screen.
+The original 282 PDF entries keep their list numbers. shared/data/availability.json excludes Jake Fraser-McGurk from the 281 eligible lots. Run python scripts/retained.py with pdfplumber and the retention PDF in resources after changing removals. The parser preserves editable role and bowlingType values in shared/data/retained.json. Run npm run summary to verify active squads. Role groupings are estimates, editable in shared/data/retained.json. The balance score sums the overlap of actual and target role shares and rounds to 100 points. Best squad requires 18 players. Auction MVP goes to the highest purchase price, including ties. Buy assessments compare percentage premiums above reserve, not performance. Download each final squad as a local PNG from the results screen.
 
 ## QA and mobile performance
 

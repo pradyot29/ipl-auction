@@ -1,284 +1,1842 @@
-{
-  "CSK": {
-    "BATTER": [
-      "Ayush Mhatre",
-      "Dewald Brevis",
-      "Ruturaj Gaikwad",
-      "Sarfaraz Khan"
-    ],
-    "WICKETKEEPER": [
-      "Kartik Sharma",
-      "Sanju Samson",
-      "Urvil Patel"
-    ],
-    "ALL-ROUNDER": [
-      "Jack Edwards",
-      "Jamie Overton",
-      "Liam Livingstone",
-      "Ramakrishna Ghosh",
-      "Shivam Dube"
-    ],
-    "BOWLER": [
-      "Akeal Hosein",
-      "Anshul Kamboj",
-      "Gurjapneet Singh",
-      "Mukesh Choudhary",
-      "Noor Ahmad",
-      "Rahul Chahar",
-      "Shreyas Gopal"
-    ]
+[
+  {
+    "team": "CSK",
+    "name": "Akeal Hosein",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
   },
-  "DC": {
-    "BATTER": [
-      "Ashutosh Sharma",
-      "David Miller",
-      "Prithvi Shaw",
-      "Sameer Rizvi"
-    ],
-    "WICKETKEEPER": [
-      "KL Rahul",
-      "Rishabh Pant",
-      "Tristan Stubbs"
-    ],
-    "ALL-ROUNDER": [
-      "Axar Patel",
-      "Madhav Tiwari",
-      "Tripurana Vijay",
-      "Vipraj Nigam"
-    ],
-    "BOWLER": [
-      "Auqib Dar",
-      "Kyle Jamieson",
-      "Lungi Ngidi",
-      "Mukesh Kumar",
-      "Zeeshan Ansari"
-    ]
+  {
+    "team": "CSK",
+    "name": "Anshul Kamboj",
+    "salaryLakh": 340,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
   },
-  "GT": {
-    "BATTER": [
-      "Sai Sudharsan",
-      "Shubman Gill"
-    ],
-    "WICKETKEEPER": [
-      "Anuj Rawat",
-      "Jos Buttler",
-      "Kumar Kushagra",
-      "Tom Banton"
-    ],
-    "ALL-ROUNDER": [
-      "Glenn Phillips",
-      "Jason Holder",
-      "Arshad Khan",
-      "Nishant Sindhu",
-      "Rahul Tewatia",
-      "Washington Sundar",
-      "Suryansh Shedge"
-    ],
-    "BOWLER": [
-      "Ashok Sharma",
-      "Harshal Patel",
-      "Jayant Yadav",
-      "Kagiso Rabada",
-      "Manav Suthar",
-      "Mohammad Siraj",
-      "Prasidh Krishna",
-      "Sai Kishore",
-      "Rashid Khan"
-    ]
+  {
+    "team": "CSK",
+    "name": "Ayush Mhatre",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
   },
-  "KKR": {
-    "BATTER": [
-      "Angkrish Raghuvanshi",
-      "Manish Pandey",
-      "Rinku Singh",
-      "Rovman Powell",
-      "Sarthak Ranjan"
-    ],
-    "WICKETKEEPER": [
-      "Finn Allen",
-      "Tim Seifert"
-    ],
-    "ALL-ROUNDER": [
-      "Anukul Roy",
-      "Cameron Green",
-      "Ramandeep Singh",
-      "Sunil Narine"
-    ],
-    "BOWLER": [
-      "Harshit Rana",
-      "Kartik Tyagi",
-      "Prashant Solanki",
-      "Saurabh Dubey",
-      "Vaibhav Arora",
-      "Varun Chakaravarthy"
-    ]
+  {
+    "team": "CSK",
+    "name": "Dewald Brevis",
+    "salaryLakh": 220,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
   },
-  "LSG": {
-    "BATTER": [
-      "Abdul Samad",
-      "Aiden Markram",
-      "Akshat Raghuwanshi",
-      "Ayush Badoni"
-    ],
-    "WICKETKEEPER": [
-      "Josh Inglis",
-      "Mukul Choudhary",
-      "Nicholas Pooran"
-    ],
-    "ALL-ROUNDER": [
-      "Arjun Tendulkar",
-      "Arshin Kulkarni",
-      "Sam Curran",
-      "Shahbaz Ahmed"
-    ],
-    "BOWLER": [
-      "Akash Singh",
-      "Digvesh Rathi",
-      "Kuldeep Yadav",
-      "Mayank Yadav",
-      "Mohsin Khan",
-      "Prince Yadav"
-    ]
+  {
+    "team": "CSK",
+    "name": "Gurjapneet Singh",
+    "salaryLakh": 220,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
   },
-  "MI": {
-    "BATTER": [
-      "Rohit Sharma",
-      "Sherfane Rutherford",
-      "Suryakumar Yadav",
-      "Tilak Varma"
-    ],
-    "WICKETKEEPER": [
-      "Quinton de Kock",
-      "Ryan Rickelton"
-    ],
-    "ALL-ROUNDER": [
-      "Corbin Bosch",
-      "Mitchell Santner",
-      "Naman Dhir",
-      "Raj Angad Bawa",
-      "Shardul Thakur",
-      "Will Jacks"
-    ],
-    "BOWLER": [
-      "Arshdeep Singh",
-      "Ashwani Kumar",
-      "Jasprit Bumrah",
-      "Raghu Sharma"
-    ]
+  {
+    "team": "CSK",
+    "name": "Jack Edwards",
+    "salaryLakh": 300,
+    "isOverseas": true,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
   },
-  "PBKS": {
-    "BATTER": [
-      "Harnoor Pannu",
-      "Priyansh Arya",
-      "Shashank Singh",
-      "Shreyas Iyer"
-    ],
-    "WICKETKEEPER": [
-      "Prabhsimran Singh",
-      "Vishnu Vinod"
-    ],
-    "ALL-ROUNDER": [
-      "Azmatullah Omarzai",
-      "Cooper Connolly",
-      "Hardik Pandya",
-      "Harpreet Brar",
-      "Marcus Stoinis",
-      "Musheer Khan"
-    ],
-    "BOWLER": [
-      "Ben Dwarshuis",
-      "Gurnoor Singh Brar",
-      "Vyshak Vijaykumar",
-      "Xavier Bartlett",
-      "Yash Thakur",
-      "Yuzvendra Chahal"
-    ]
+  {
+    "team": "CSK",
+    "name": "Jamie Overton",
+    "salaryLakh": 150,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
   },
-  "RR": {
-    "BATTER": [
-      "Aman Rao Perala",
-      "Riyan Parag",
-      "Shubham Dubey",
-      "Vaibhav Sooryavanshi",
-      "Yashasvi Jaiswal"
-    ],
-    "WICKETKEEPER": [
-      "Dhruv Jurel",
-      "Lhuan-dre Pretorius"
-    ],
-    "ALL-ROUNDER": [
-      "Dasun Shanaka",
-      "Donovan Ferreira",
-      "Ravindra Jadeja"
-    ],
-    "BOWLER": [
-      "Brijesh Sharma",
-      "Jofra Archer",
-      "Manimaran Siddharth",
-      "Mohammed Shami",
-      "Nandre Burger",
-      "Ravi Bishnoi",
-      "Sandeep Sharma",
-      "Sushant Mishra",
-      "Yash Raj Punja"
-    ]
+  {
+    "team": "CSK",
+    "name": "Kartik Sharma",
+    "salaryLakh": 1420,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
   },
-  "RCB": {
-    "BATTER": [
-      "Devdutt Padikkal",
-      "Rajat Patidar",
-      "Tim David",
-      "Virat Kohli"
-    ],
-    "WICKETKEEPER": [
-      "Jitesh Sharma",
-      "Jordan Cox",
-      "Phil Salt"
-    ],
-    "ALL-ROUNDER": [
-      "Kanishk Chouhan",
-      "Krunal Pandya",
-      "Romario Shepherd",
-      "Venkatesh Iyer"
-    ],
-    "BOWLER": [
-      "Abhinandan Singh",
-      "Bhuvneshwar Kumar",
-      "Jacob Duffy",
-      "Josh Hazlewood",
-      "Nuwan Thushara",
-      "Rasikh Dar",
-      "Suyash Sharma",
-      "Vicky Ostwal",
-      "Yash Dayal"
-    ]
+  {
+    "team": "CSK",
+    "name": "Liam Livingstone",
+    "salaryLakh": 600,
+    "isOverseas": true,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
   },
-  "SRH": {
-    "BATTER": [
-      "Aniket Verma",
-      "Smaran Ravichandran"
-    ],
-    "WICKETKEEPER": [
-      "Heinrich Klaasen",
-      "Ishan Kishan",
-      "Salil Arora"
-    ],
-    "ALL-ROUNDER": [
-      "Abhishek Sharma",
-      "Brydon Carse",
-      "Harsh Dubey",
-      "Nitish Kumar Reddy",
-      "Shivang Kumar"
-    ],
-    "BOWLER": [
-      "Eshan Malinga",
-      "Khaleel Ahmed",
-      "Krains Fuletra",
-      "Nathan Ellis",
-      "Pat Cummins",
-      "Praful Hinge",
-      "Sakib Hussain",
-      "T Natarajan"
-    ]
+  {
+    "team": "CSK",
+    "name": "Mukesh Choudhary",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "CSK",
+    "name": "Noor Ahmad",
+    "salaryLakh": 1000,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "CSK",
+    "name": "Rahul Chahar",
+    "salaryLakh": 520,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "CSK",
+    "name": "Ramakrishna Ghosh",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "CSK",
+    "name": "Ruturaj Gaikwad",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "CSK",
+    "name": "Sanju Samson",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "CSK",
+    "name": "Sarfaraz Khan",
+    "salaryLakh": 75,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "CSK",
+    "name": "Shivam Dube",
+    "salaryLakh": 1200,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "CSK",
+    "name": "Shreyas Gopal",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "CSK",
+    "name": "Urvil Patel",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Ashutosh Sharma",
+    "salaryLakh": 380,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Auqib Dar",
+    "salaryLakh": 840,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "DC",
+    "name": "Axar Patel",
+    "salaryLakh": 1650,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "DC",
+    "name": "David Miller",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "KL Rahul",
+    "salaryLakh": 1400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Kyle Jamieson",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "DC",
+    "name": "Lungisani Ngidi",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "DC",
+    "name": "Madhav Tiwari",
+    "salaryLakh": 40,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "DC",
+    "name": "Mukesh Kumar",
+    "salaryLakh": 800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "DC",
+    "name": "Prithvi Shaw",
+    "salaryLakh": 75,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Rishabh Pant",
+    "salaryLakh": 1500,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Sameer Rizvi",
+    "salaryLakh": 95,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Tripurana Vijay",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "DC",
+    "name": "Tristan Stubbs",
+    "salaryLakh": 1000,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "DC",
+    "name": "Vipraj Nigam",
+    "salaryLakh": 50,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "DC",
+    "name": "Zeeshan Ansari",
+    "salaryLakh": 40,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Anuj Rawat",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Ashok Sharma",
+    "salaryLakh": 90,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Glenn Phillips",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Gurnoor Singh Brar",
+    "salaryLakh": 130,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Harshal Patel",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Jason Holder",
+    "salaryLakh": 700,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Jayant Yadav",
+    "salaryLakh": 75,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Jos Buttler",
+    "salaryLakh": 1575,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Kagiso Rabada",
+    "salaryLakh": 1075,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Kumar Kushagra",
+    "salaryLakh": 65,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Manav Suthar",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Mohammad Siraj",
+    "salaryLakh": 1225,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Mohd. Arshad Khan",
+    "salaryLakh": 130,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "Nishant Sindhu",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Prasidh Krishna",
+    "salaryLakh": 950,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "GT",
+    "name": "R. Sai Kishore",
+    "salaryLakh": 200,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Rahul Tewatia",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Rashid Khan",
+    "salaryLakh": 1800,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "GT",
+    "name": "Sai Sudharsan",
+    "salaryLakh": 850,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Shubman Gill",
+    "salaryLakh": 1650,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Tom Banton",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "GT",
+    "name": "Washington Sundar",
+    "salaryLakh": 320,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "KKR",
+    "name": "Angkrish Raghuvanshi",
+    "salaryLakh": 300,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Anukul Roy",
+    "salaryLakh": 40,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "KKR",
+    "name": "Cameron Green",
+    "salaryLakh": 2520,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Finn Allen",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Harshit Rana",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Kartik Tyagi",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Manish Pandey",
+    "salaryLakh": 75,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Prashant Solanki",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "KKR",
+    "name": "Ramandeep Singh",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Rinku Singh",
+    "salaryLakh": 1300,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Rovman Powell",
+    "salaryLakh": 150,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Sarthak Ranjan",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Saurabh Dubey",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Sunil Narine",
+    "salaryLakh": 1200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "KKR",
+    "name": "Tim Seifert",
+    "salaryLakh": 150,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "KKR",
+    "name": "Vaibhav Arora",
+    "salaryLakh": 180,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "KKR",
+    "name": "Varun Chakaravarthy",
+    "salaryLakh": 1200,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "LSG",
+    "name": "Abdul Samad",
+    "salaryLakh": 420,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Aiden Markram",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Akash Singh",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Akshat Raghuwanshi",
+    "salaryLakh": 220,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Arjun Tendulkar",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Arshin Kulkarni",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Ayush Badoni",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Digvesh Rathi",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "LSG",
+    "name": "Josh Inglis",
+    "salaryLakh": 860,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Kuldeep Yadav",
+    "salaryLakh": 1325,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "LSG",
+    "name": "Mayank Yadav",
+    "salaryLakh": 1100,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Mitchell Marsh",
+    "salaryLakh": 340,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": true,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Mohsin Khan",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Mukul Choudhary",
+    "salaryLakh": 260,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Nicholas Pooran",
+    "salaryLakh": 2100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "LSG",
+    "name": "Prince Yadav",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Sam Curran",
+    "salaryLakh": 240,
+    "isOverseas": true,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "LSG",
+    "name": "Shahbaz Ahmed",
+    "salaryLakh": 240,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "MI",
+    "name": "Arshdeep Singh",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Ashwani Kumar",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Corbin Bosch",
+    "salaryLakh": 75,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Jasprit Bumrah",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Mitchell Santner",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "MI",
+    "name": "Naman Dhir",
+    "salaryLakh": 525,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "MI",
+    "name": "Quinton de Kock",
+    "salaryLakh": 100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Raghu Sharma",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "MI",
+    "name": "Raj Angad Bawa",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Rohit Sharma",
+    "salaryLakh": 1630,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Ryan Rickelton",
+    "salaryLakh": 100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Shardul Thakur",
+    "salaryLakh": 200,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "MI",
+    "name": "Sherfane Rutherford",
+    "salaryLakh": 260,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Suryakumar Yadav",
+    "salaryLakh": 1635,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Tilak Varma",
+    "salaryLakh": 800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "MI",
+    "name": "Will Jacks",
+    "salaryLakh": 525,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "PBKS",
+    "name": "Azmatullah Omarzai",
+    "salaryLakh": 240,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Ben Dwarshuis",
+    "salaryLakh": 440,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Cooper Connolly",
+    "salaryLakh": 300,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "PBKS",
+    "name": "Hardik Pandya",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Harnoor Pannu",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Harpreet Brar",
+    "salaryLakh": 150,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "PBKS",
+    "name": "Marco Jansen",
+    "salaryLakh": 700,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": true,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Marcus Stoinis",
+    "salaryLakh": 1100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Musheer Khan",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "PBKS",
+    "name": "Prabhsimran Singh",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Priyansh Arya",
+    "salaryLakh": 380,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Shashank Singh",
+    "salaryLakh": 550,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Shreyas Iyer",
+    "salaryLakh": 2675,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Suryansh Shedge",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Vishnu Vinod",
+    "salaryLakh": 95,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "PBKS",
+    "name": "Vyshak Vijaykumar",
+    "salaryLakh": 180,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Xavier Bartlett",
+    "salaryLakh": 80,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Yash Thakur",
+    "salaryLakh": 160,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "PBKS",
+    "name": "Yuzvendra Chahal",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Aman Rao Perala",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Brijesh Sharma",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Dasun Shanaka",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Dhruv Jurel",
+    "salaryLakh": 1400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Donovan Ferreira",
+    "salaryLakh": 100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Jofra Archer",
+    "salaryLakh": 1250,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Lhuan-dre Pretorius",
+    "salaryLakh": 30,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Manimaran Siddharth",
+    "salaryLakh": 75,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Mohammed Shami",
+    "salaryLakh": 800,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Nandre Burger",
+    "salaryLakh": 350,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Ravi Bishnoi",
+    "salaryLakh": 720,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Ravindra Jadeja",
+    "salaryLakh": 1400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Riyan Parag",
+    "salaryLakh": 1400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Sandeep Sharma",
+    "salaryLakh": 400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Shubham Dubey",
+    "salaryLakh": 80,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Sushant Mishra",
+    "salaryLakh": 90,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RR",
+    "name": "Vaibhav Sooryavanshi",
+    "salaryLakh": 110,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RR",
+    "name": "Yash Raj Punja",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RR",
+    "name": "Yashasvi Jaiswal",
+    "salaryLakh": 1800,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Abhinandan Singh",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Bhuvneshwar Kumar",
+    "salaryLakh": 1075,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Devdutt Padikkal",
+    "salaryLakh": 200,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Jacob Duffy",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Jitesh Sharma",
+    "salaryLakh": 1100,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Jordan Cox",
+    "salaryLakh": 75,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Josh Hazlewood",
+    "salaryLakh": 1250,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Kanishk Chouhan",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RCB",
+    "name": "Krunal Pandya",
+    "salaryLakh": 575,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RCB",
+    "name": "Nuwan Thushara",
+    "salaryLakh": 160,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Phil Salt",
+    "salaryLakh": 1150,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Rajat Patidar",
+    "salaryLakh": 1100,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Rasikh Dar",
+    "salaryLakh": 600,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Romario Shepherd",
+    "salaryLakh": 150,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Suyash Sharma",
+    "salaryLakh": 260,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RCB",
+    "name": "Tim David",
+    "salaryLakh": 300,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Venkatesh Iyer",
+    "salaryLakh": 700,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "RCB",
+    "name": "Vicky Ostwal",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "RCB",
+    "name": "Virat Kohli",
+    "salaryLakh": 2100,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "RCB",
+    "name": "Yash Dayal",
+    "salaryLakh": 500,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Abhishek Sharma",
+    "salaryLakh": 1400,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "SRH",
+    "name": "Aniket Verma",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "SRH",
+    "name": "Brydon Carse",
+    "salaryLakh": 100,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Eshan Malinga",
+    "salaryLakh": 120,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Harsh Dubey",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "SRH",
+    "name": "Heinrich Klaasen",
+    "salaryLakh": 2300,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "SRH",
+    "name": "Ishan Kishan",
+    "salaryLakh": 1125,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "SRH",
+    "name": "Khaleel Ahmed",
+    "salaryLakh": 480,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Krains Fuletra",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "SRH",
+    "name": "Nathan Ellis",
+    "salaryLakh": 200,
+    "isOverseas": true,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Nitish Kumar Reddy",
+    "salaryLakh": 600,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Pat Cummins",
+    "salaryLakh": 1800,
+    "isOverseas": true,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Praful Hinge",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Sakib Hussain",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
+  },
+  {
+    "team": "SRH",
+    "name": "Salil Arora",
+    "salaryLakh": 150,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "WK",
+    "bowlingType": null
+  },
+  {
+    "team": "SRH",
+    "name": "Shivang Kumar",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "AR",
+    "bowlingType": "SPIN"
+  },
+  {
+    "team": "SRH",
+    "name": "Smaran Ravichandran",
+    "salaryLakh": 30,
+    "isOverseas": false,
+    "traded": false,
+    "removedAfterRetention": false,
+    "role": "BAT",
+    "bowlingType": null
+  },
+  {
+    "team": "SRH",
+    "name": "T. Natarajan",
+    "salaryLakh": 500,
+    "isOverseas": false,
+    "traded": true,
+    "removedAfterRetention": false,
+    "role": "BOWL",
+    "bowlingType": "PACE"
   }
-}
+]

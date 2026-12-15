@@ -1,6 +1,6 @@
 import type {State} from '../../shared/protocol'
 import pool from '../../shared/data/players.json'
-import retained from '../../shared/data/retained.json'
+
 import {money} from './format'
 
 const roles=['BATTER','WICKETKEEPER','ALL-ROUNDER','BOWLER'] as const
@@ -19,7 +19,7 @@ export function rankings(s:State){
       return {name:p.firstName+' '+p.surname,role:p.specialism,price:b.amountLakh,
         premium:b.amountLakh/p.reservePriceLakh-1}
     })
-    const original=retained[t.code]
+    const original=Object.fromEntries(roles.map((role,i)=>[role,t.squad.filter(p=>p.source==='retained'&&p.role===['BAT','WK','AR','BOWL'][i]).map(p=>p.name)])) as Record<typeof roles[number],string[]>
     const counts=roles.map(role=>original[role].length+buys.filter(b=>b.role===role).length)
     const ranked=[...buys].sort((a,b)=>a.premium-b.premium)
     const owner=s.members.find(m=>m.team===t.code)

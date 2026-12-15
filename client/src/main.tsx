@@ -6,6 +6,7 @@ import { io, type Socket } from 'socket.io-client'
 import { create } from 'zustand'
 import type { Intent, Requests, State, Updates } from '../../shared/protocol'
 import './style.css'
+import {players as activePool} from '../../shared/index'
 import Game from './Game'
 import {PreviewSettings} from './Review'
 import { money } from './format'
@@ -92,7 +93,7 @@ function Entry() {
   return <section className="entry">
     <div><small>2027 &nbsp; / &nbsp; LIVE AUCTION</small>
       <h1>Build your<br/><em>dream XI.</em></h1>
-      <p>282 players · 10 franchises · 39 sets</p></div>
+      <p>{activePool.length} players · 10 franchises · 39 sets</p></div>
     <form onSubmit={e=>{
       e.preventDefault()
       if (join) send({type:'join',code,name,token:localStorage.getItem('ipl:'+code+':'+cleanName(name).toLowerCase())??undefined})

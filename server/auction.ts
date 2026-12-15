@@ -1,3 +1,4 @@
+import {franchise,purchase,eligible,type Entry} from '../shared/squads.js'
 import type { Player, Team, TeamCode } from '../shared/types.js'
 
 export type Tier = { fromLakh: number; stepLakh: number }
@@ -49,7 +50,7 @@ function positive(n: number) {
 
 export class Auction {
   private readonly config: AuctionConfig
-  private readonly teams: Team[]
+  private readonly teams: ReturnType<typeof franchise>[]
   private readonly pool: Player[]
   private readonly retry: Player[] = []
   private readonly log: AuctionEvent[] = []
@@ -63,15 +64,15 @@ export class Auction {
   private elapsed = 0
   private omitUncapped=false
 
-  constructor(players: readonly Player[], teams: readonly Team[], options: Partial<AuctionConfig> = {}) {
+  constructor(players: readonly Player[], teams: readonly (Team & {squad?:Entry[]})[], options: Partial<AuctionConfig> = {}) {
     this.config = structuredClone({ ...defaults, ...options })
     this.configurePreview(this.config.preview)
     const { increments, openingMs, resetMs, callMs } = this.config
     if (![openingMs, resetMs, callMs].every(positive) || increments[0]?.fromLakh !== 0 ||
       increments.some((t, i) => !positive(t.stepLakh) || !Number.isSafeInteger(t.fromLakh) ||
         (i > 0 && t.fromLakh <= increments[i - 1].fromLakh))) throw new Error('Invalid configuration')
-    this.pool = players.map(p => ({ ...p })).sort((a,b) => a.setNo - b.setNo || a.listNo - b.listNo)
-    this.teams = teams.map(t => ({ ...t }))
+    this.pool = players.filter(eligible).map(p => ({ ...p })).sort((a,b) => a.setNo - b.setNo || a.listNo - b.listNo)
+    this.teams = teams.map(t => franchise(t,t.squad?.map(p=>({...p}))))
     if (new Set(players.map(p => p.listNo)).size !== players.length ||
       players.some(p => !positive(p.reservePriceLakh))) throw new Error('Invalid player pool')
     if (new Set(teams.map(t => t.code)).size !== teams.length ||
@@ -217,9 +218,7 @@ export class Auction {
       const bid = this.leader
       const t = this.teams.find(t => t.code === bid.team)!
       t.purseLakh -= bid.amountLakh
-      t.players++
-      t.slots--
-      if (this.player.isOverseas) t.overseasSlots--
+      t.squad.push(purchase(this.player,bid.amountLakh))
       this.phase = 'SOLD'
       this.record({ type: 'SOLD', ...bid })
     } else {

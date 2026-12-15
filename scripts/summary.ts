@@ -1,11 +1,12 @@
+import {retained} from '../shared/squads'
 import assert from 'node:assert/strict'
 import { codes, players, teams } from '../shared/index'
 
 const sets = new Map<string, number>()
 const countries = new Map<string, number>()
-assert.equal(players.length, 282)
+assert.equal(players.length, 281)
 for (const [i, p] of players.entries()) {
-  assert.equal(p.listNo, i + 1)
+  assert.ok(p.listNo > (players[i-1]?.listNo??0))
   assert.equal(p.isOverseas, p.country !== 'India')
   assert.ok(p.country && p.firstName && p.surname && p.setCode)
   assert.ok(Number.isSafeInteger(p.reservePriceLakh) && p.reservePriceLakh > 0)
@@ -20,6 +21,13 @@ for (const [i, p] of players.entries()) {
 }
 assert.equal(sets.size, 39)
 assert.deepEqual(teams.map(t => t.code).sort(), [...codes].sort())
+console.table(teams.map(t=>{
+  const squad=retained(t.code)
+  const overseas=squad.filter(p=>p.isOverseas).length
+  assert.equal(squad.length,t.players)
+  assert.equal(overseas,8-t.overseasSlots)
+  return {team:t.code,players:squad.length,overseas,slots:t.slots,overseasSlots:t.overseasSlots,purseLakh:t.purseLakh}
+}))
 let purse = 0, slots = 0, overseas = 0
 for (const t of teams) {
   assert.equal(t.maxPlayers, 25)

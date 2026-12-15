@@ -73,7 +73,7 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
     expect(states[2].game).toEqual(frozen)
     await ok(0,{type:'resume'})
     await wait(()=>states[2].endsAt===time+10000)
-    for (let lot=1;lot<=3;lot++) {
+    for (let lot=1;lot<=2;lot++) {
       if(lot>1){
         await wait(()=>states.every(s=>s.game.phase==='PREVIEW'&&s.endsAt===time+25000))
         advance(25000)
@@ -88,7 +88,7 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
       expect(states[2].sales).toHaveLength(lot)
       expect(states[2].sales[lot-1].team).toBe(states[0].game.leader?.team)
       advance(2500)
-      await wait(()=>states[0].game.player?.listNo===lot+1)
+      await wait(()=>states[0].game.player?.listNo===(lot===2?4:2))
     }
     await ok(0,{type:'settings',preview:{capped:7,uncapped:4,fast:2}})
     await wait(()=>states.every(s=>s.endsAt===time+7000))
@@ -107,6 +107,7 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
     await ok(2,{type:'join',name:'Cam',code,token})
     await wait(()=>states[0].members[2].online&&states[2].game.remainingMs===9400)
     expect(states[2]).toEqual(states[0])
+    expect(states[2].game.teams.flatMap(t=>t.squad).filter(p=>p.source==="auction")).toHaveLength(2)
     expect(await send(2,live)).toEqual({error:expect.stringMatching(/Too many/)})
     expect(states[0].members[2].team).toBe('MI')
     // The initial timer reaching zero starts going once. A bid is still legal.
@@ -117,7 +118,7 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
     // No intervening pump. The intent handler must settle before evaluating this bid.
     time+=14000
     expect(await send(1,{...live,amountLakh:85})).toEqual({error:'Lot closed'})
-    await wait(()=>states.every(s=>s.sales.length===4))
+    await wait(()=>states.every(s=>s.sales.length===3))
     expect(states[0].sales.at(-1)).toEqual({listNo:4,team:'MI',amountLakh:80})
     clients[2].disconnect()
     await wait(()=>!states[0].members[2].online)

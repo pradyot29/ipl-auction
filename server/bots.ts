@@ -1,23 +1,24 @@
+import {gaps as roleGaps,retained} from '../shared/squads.js'
 import type { State } from '../shared/protocol.js'
 import type { Player, TeamCode } from '../shared/types.js'
 
 type Game = State['game']
 type Squad = Game['teams'][number]
 type Role = 'keeper' | 'spin' | 'pace' | 'finisher'
-interface Profile { aggression: number; bluff: number; needs: Role[] }
+interface Profile { aggression: number; bluff: number }
 
-// Scenario assumptions, since retained-player roles aren't in the source data.
+
 export const profiles: Record<TeamCode, Profile> = {
-  MI:   { aggression: .94, bluff: .22, needs: ['spin','pace','finisher'] },
-  RCB:  { aggression: .98, bluff: .25, needs: ['finisher','pace'] },
-  CSK:  { aggression: .25, bluff: .05, needs: ['spin','keeper','finisher'] },
-  GT:   { aggression: .42, bluff: .09, needs: ['pace','keeper'] },
-  LSG:  { aggression: .78, bluff: .17, needs: ['pace','spin','keeper','finisher'] },
-  KKR:  { aggression: .74, bluff: .19, needs: ['keeper','pace','finisher'] },
-  SRH:  { aggression: .70, bluff: .14, needs: ['spin','pace','finisher'] },
-  DC:   { aggression: .62, bluff: .12, needs: ['keeper','spin','pace','finisher'] },
-  RR:   { aggression: .52, bluff: .11, needs: ['spin','pace'] },
-  PBKS: { aggression: .67, bluff: .18, needs: ['keeper','pace','finisher'] }
+  MI:   { aggression: .94, bluff: .22 },
+  RCB:  { aggression: .98, bluff: .25 },
+  CSK:  { aggression: .25, bluff: .05 },
+  GT:   { aggression: .42, bluff: .09 },
+  LSG:  { aggression: .78, bluff: .17 },
+  KKR:  { aggression: .74, bluff: .19 },
+  SRH:  { aggression: .70, bluff: .14 },
+  DC:   { aggression: .62, bluff: .12 },
+  RR:   { aggression: .52, bluff: .11 },
+  PBKS: { aggression: .67, bluff: .18 }
 }
 
 export function roles(p: Player): Role[] {
@@ -54,7 +55,8 @@ export class BotDesk {
   private needs(code: TeamCode) {
     let gaps = this.gaps.get(code)
     if (!gaps) {
-      gaps = new Set(profiles[code].needs)
+      const gapsForTeam=roleGaps(retained(code))
+      gaps = new Set((Object.keys(gapsForTeam) as Role[]).filter(r=>gapsForTeam[r]))
       this.gaps.set(code,gaps)
     }
     return gaps
@@ -67,11 +69,14 @@ export class BotDesk {
 
   settle(game: Game) {
     if (game.phase === 'SOLD' && game.leader && game.player) {
-      for (const role of roles(game.player)) this.needs(game.leader.team).delete(role)
+      const t=game.teams.find(t=>t.code===game.leader?.team)!
+      const needs=roleGaps(t.squad)
+      this.gaps.set(t.code,new Set((Object.keys(needs) as Role[]).filter(r=>needs[r])))
     }
   }
 
   private limit(t: Squad, p: Player, accelerated: boolean) {
+    if(p.specialism==="WICKETKEEPER"&&t.squad.filter(x=>x.role==="WK").length>=3)return 0
     const profile = profiles[t.code]
     const fit = roles(p).some(r => this.needs(t.code).has(r))
     const early = !accelerated && p.listNo <= 80

@@ -20,17 +20,13 @@ it('prices experienced capped players above prospects and bounds upside',()=>{
   expect(valuation(prospect,.1,.4)).toBeLessThan(100)
 })
 
-it('tracks role gaps and reduces the premium after a matching sale',()=>{
-  expect(roles(players[15])).toContain('keeper')
-  expect(roles(players[19])).toContain('pace')
-  expect(roles(players[27])).toContain('spin')
-  const desk = new BotDesk(()=>.25)
-  const g = lot()
-  expect(roles(g.player!)).toContain('finisher')
-  const before = desk.plan(g,['MI'])!
-  desk.settle({...g,phase:'SOLD',leader:{team:'MI',amountLakh:200}})
-  const next = desk.plan({...g,player:{...g.player!,listNo:2}},['MI'])!
-  expect(next.ceiling).toBeLessThan(before.ceiling)
+it('uses retained keepers when scouting',()=>{
+  const desk=new BotDesk(()=>.25)
+  const g=lot()
+  const keeper=players.find(p=>p.specialism==='WICKETKEEPER')!
+  expect(roles(keeper)).toContain('keeper')
+  expect(desk.neededRoles('CSK')).not.toContain('wicketkeeper')
+  expect(desk.plan({...g,player:keeper},['CSK'])).toBeUndefined()
 })
 
 it('skips full, overseas-blocked and reserve-constrained teams and never bids against itself',()=>{

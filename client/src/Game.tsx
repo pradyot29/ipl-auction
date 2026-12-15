@@ -1,3 +1,5 @@
+import {Roster} from './Roster'
+import {players} from '../../shared/index'
 import {Live,stars} from './Live'
 import Results from './Results'
 import './live.css'
@@ -41,16 +43,12 @@ function Badge({t}:{t:Franchise}){
 function Squad({s,t,close,send,name}:Pick<Props,'s'|'send'|'name'> & {t:Franchise;close:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{dialog.current?.showModal()},[])
-  const buys=s.sales.filter(b=>b.team===t.code)
+
   const owner=s.members.find(m=>m.team===t.code)
-  return <dialog ref={dialog} onClose={close}>
+  return <dialog className="squad-sheet" ref={dialog} onClose={close}>
     <button className="float-right" onClick={close}>Close</button>
     <Badge t={t}/><h3>{t.name}</h3>
-    <p>{t.players}/25 players · {t.overseasPlayers}/8 overseas · {money(t.purseLakh)} left</p>
-    <p>{t.players-buys.length} retained · {buys.length} bought</p>
-    <small>AUCTION PURCHASES</small>
-    {!buys.length&&<p>No purchases yet</p>}
-    {buys.map(b=>{const p=pool[b.listNo-1];return <div className="purchase" key={b.listNo}><span>{p.firstName} {p.surname}<p>{p.country} · {p.specialism}</p></span>{money(b.amountLakh)}</div>})}
+    <Roster t={t} g={s.game}/>
     {name===s.host&&owner&&!owner.online&&!owner.bot&&s.game.phase!=='COMPLETE'&&
       <button onClick={()=>confirm('Permanently assign '+t.code+' to a bot?')&&send({type:'replace',team:t.code})}>Replace offline player with bot</button>}
   </dialog>
@@ -120,7 +118,7 @@ export default function Game({s,name,connected,send,offset}:Props){
   return <>
     <header className="scorebar">
       <div className="brand">IPL <em>AUCTION</em><p>ROOM {s.code}</p></div>
-      <div className="settitle">{p?<><small>{g.round==='accelerated'?'ACCELERATED · ':''}LOT {p.listNo} / {pool.length} · {g.speed.toUpperCase()}</small>
+      <div className="settitle">{p?<><small>{g.round==='accelerated'?'ACCELERATED · ':''}LOT {players.findIndex(q=>q.listNo===p.listNo)+1} / {players.length} · {g.speed.toUpperCase()}</small>
         <h3>Set {p.setNo} – {setName(p.setCode)} ({p.setCode})</h3></>:<h3>Auction complete</h3>}</div>
       <div className="graphics">
         {!low&&<label><input type="checkbox" checked={lite} onChange={e=>setLite(e.target.checked)}/>3D Lite</label>}
@@ -129,6 +127,10 @@ export default function Game({s,name,connected,send,offset}:Props){
       {!done&&<Timer s={s} offset={offset}/>}
     </header>
     {!done&&<Live s={s} offset={offset}/>}
+    {mine&&!done&&<>
+      <aside className="my-roster"><h3>My Squad · {mine.code}</h3><Roster t={mine} g={g}/></aside>
+      <button className="mini-roster" onClick={()=>select(mine.code)}><strong>My Squad ↑</strong> · Players {mine.players}/25 · Overseas {mine.overseasPlayers}/8<br/>Purse {money(mine.purseLakh)} · Max bid {money(mine.maxAllowedBid)}</button>
+    </>}
     {failed&&<p>Switched to low graphics to keep bidding responsive.</p>}
     {p?<div className={'broadcast '+(preview?'reviewing ':'')+(low?'flat':'')}>
       {g.phase==='BREAK'&&<section className="intro"><small>IPL AUCTION / NEXT UP</small><h2>{g.round==='accelerated'?'Accelerated round':'Set '+p.setNo+' · '+setName(p.setCode)}</h2><p>{g.round==='accelerated'?'One final chance to bid':pool.filter(q=>q.setNo===p.setNo).length+' players · '+p.setCode}</p></section>}
