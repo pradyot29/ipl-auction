@@ -7,21 +7,26 @@ let ctx:AudioContext|undefined, output:GainNode, crowd:GainNode
 let level=Number(localStorage.getItem('ipl-volume')??.45)
 let muted=localStorage.getItem('ipl-muted')==='yes'
 let active=false
-let soldClip:Promise<AudioBuffer|null>|undefined
-function announceSale(){
-  if(!ctx||!soldClip||muted||!level||document.hidden)return
-  const audio=ctx
-  void soldClip.then(buffer=>{
-    if(!buffer||muted||document.hidden)return
-    const source=audio.createBufferSource()
-    source.buffer=buffer
-    source.connect(output)
-    source.start(audio.currentTime+.08)
-  })
+const calls={GOING_ONCE:'once',GOING_TWICE:'twice',SOLD:'sold'}
+const clips=new Map<string,AudioBuffer>()
+let currentCall:AudioBufferSourceNode|undefined
+function stopCall(){
+  currentCall?.stop()
+  currentCall=undefined
+}
+function announce(stage:keyof typeof calls){
+  const buffer=clips.get(calls[stage])
+  if(!ctx||!buffer||muted||!level||document.hidden)return
+  const source=ctx.createBufferSource()
+  source.buffer=buffer
+  source.connect(output)
+  source.start(ctx.currentTime+(stage==='SOLD'?.08:0))
+  currentCall=source
 }
 function mix(){
   if(!ctx)return
   const audible=!muted&&!document.hidden
+  if(!audible||!level)stopCall()
   output.gain.setTargetAtTime(audible?level:0,ctx.currentTime,.02)
   crowd.gain.setTargetAtTime(active?.055:0,ctx.currentTime,.18)
 }
@@ -30,8 +35,10 @@ function unlock(){
   if(!ctx){
     ctx=new AudioContext()
     const audio=ctx
-    soldClip=fetch('/sold.wav').then(r=>r.arrayBuffer()).then(data=>audio.decodeAudioData(data))
-    .catch(()=>null)
+    for(const name of Object.values(calls)){
+      void fetch('/'+name+'.wav').then(r=>r.arrayBuffer()).then(data=>audio.decodeAudioData(data))
+        .then(buffer=>clips.set(name,buffer)).catch(()=>console.warn('Unavailable audio cue',name))
+    }
     output=ctx.createGain()
     output.gain.value=0
     output.connect(ctx.destination)
@@ -109,22 +116,24 @@ export function Live({s,offset}:{s:State;offset:number}){
   useEffect(()=>{
     active=!g.paused&&g.phase!=='COMPLETE'
     mix()
-    return ()=>{active=false;mix()}
+    return ()=>{active=false;stopCall();mix()}
   },[g.paused,g.phase])
   useEffect(()=>{
     const e=s.recent.at(-1)
     if(last.current===g.eventCount)return
     last.current=g.eventCount
+    stopCall()
+    if(g.phase==='LOT_ACTIVE'&&g.call&&e?.type===g.call)announce(g.call)
     if(e?.type==='BID'){note(880,.23);note(1320,.31,.055)}
     if(e?.type==='SOLD'||e?.type==='UNSOLD'){
       note(820,.085,0,.46,145,'triangle')
       note(175,.29,.012,.55,61)
       if(e.type==='SOLD'&&g.phase==='SOLD'){
-        announceSale()
+        announce('SOLD')
         ;[392,494,587,784,988].forEach((n,i)=>note(n,.62,.65+i*.11,.24,n,'triangle'))
       }
     }
-  },[s.recent,g.eventCount,g.phase])
+  },[s.recent,g.eventCount,g.phase,g.call])
   useEffect(()=>{
     if(g.phase!=='LOT_ACTIVE'||g.call||!s.endsAt||g.paused)return
     const id=setTimeout(()=>{
@@ -135,7 +144,7 @@ export function Live({s,offset}:{s:State;offset:number}){
     return ()=>clearTimeout(id)
   },[key,g.phase,g.call,s.endsAt,g.paused,offset])
   useEffect(()=>{
-    if(g.phase==='SOLD'||!talk||quiet||document.hidden||!window.speechSynthesis)return
+    if(g.call||g.phase==='SOLD'||!talk||quiet||document.hidden||!window.speechSynthesis)return
     const synth=window.speechSynthesis
     const voice=synth.getVoices().find(v=>v.localService&&v.lang.startsWith('en'))
     if(!voice)return
@@ -145,7 +154,7 @@ export function Live({s,offset}:{s:State;offset:number}){
     speech.rate=1.14
     synth.speak(speech)
     return ()=>synth.cancel()
-  },[line,quiet,talk,volume,g.phase])
+  },[line,quiet,talk,volume,g.phase,g.call])
   return <section className="booth"><div className="comment"><small>AUCTIONEER</small><span key={line}>{line}</span></div>
     <div className="sound"><button onClick={()=>{
       muted=!muted;setQuiet(muted);localStorage.setItem('ipl-muted',muted?'yes':'no');mix()
