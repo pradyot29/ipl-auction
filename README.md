@@ -1,108 +1,125 @@
-# IPL Auction
+# IPL Auction 2027
 
-2027 data and startup scaffold. No auction gameplay or public deployment yet.
+**[Play the live game →](https://ipl-auction-p84n.onrender.com/)** · [How to play](#how-to-play) · [Screenshots](#screenshots) · [Run locally](#run-locally)
 
-Use Node 22.14+ and npm from the repository root.
+Take charge of an IPL franchise and bid against friends from your phone or laptop. Start with your retained squad, decide how much to spend on each player, and finish with a suggested playing XI and four impact substitutes.
 
-- `npm ci` installs the locked workspace dependencies.
-- `npm run summary` validates the data and reports sets in auction order.
-- `npm run lint` checks TypeScript and JavaScript.
-- `npm run dev` runs Vite and Express together. Vite proxies /api and /socket.io to port 3000.
-- `npm run build` type-checks and compiles both apps. Then `npm start` serves client/dist, /api/health and Socket.IO from one Node process on http://localhost:3000 (override PORT in production). Keep the root working directory and allow WebSocket upgrades when hosting.
+**1–10 friends** · **10 franchises** · **281 available players** · **39 auction sets**
 
-## Data
+[![Live auction showing PBKS leading the bidding for Bevon Jacobs, DC’s next bid and the current squad](docs/screenshots/auction.jpg)](https://ipl-auction-p84n.onrender.com/)
 
-Shared types and exports live in shared. The React client displays counts only. Three.js, Fiber, Drei and Zustand are installed for later work.
+## How to play
 
-The six PDF pages in resources supply players.json. Dates use DD/MM/YYYY and ages are as printed. Blank fields are null. Matches use the 2026 IPL column, excluding career totals. Overseas means country differs from India.
+1. **Host a room.** [Open the game](https://ipl-auction-p84n.onrender.com/), enter a display name and choose the number of humans, including yourself. Pick one to play solo against nine bots.
+2. **Invite friends.** Share the invite link or five-character room code. Each person locks in a franchise and selects **I’m ready**. Bots take the remaining teams.
+3. **Build a shortlist.** Star targets in the lobby before the host selects **Start auction**. Look for the star when your player comes up.
+4. **Bid.** Read the player card during preview. Once bidding opens, tap **BID** or press **Space** on desktop. The button shows the exact next price. A new bid resets the clock, even during “Going twice”.
+5. **Share your team.** At the end, expand **View squad** to see every retained player and purchase. Download the team PNG to share your squad, suggested XI and four impact options.
 
-To regenerate with Python 3.10+ in a virtual environment, run `python -m pip install pdfplumber==0.11.11`, then `python scripts/parse.py` and `npm run summary`. Python is unnecessary for hosting.
+> **Before game night** — Open the link a few minutes early. The free Render service can take about a minute to wake up. Rejoin from the same browser profile and device to recover your seat. Rooms live in memory, so a restart or deployment clears them.
 
-Amounts are integer lakh. PBKS starts with 2560 lakh after restoring Marco Jansen’s salary. LSG starts with 5085 after restoring Mitchell Marsh’s salary.
+## Screenshots
 
-## Auction engine
+| Live bidding on mobile | My Squad | Final team card |
+| :---: | :---: | :---: |
+| ![Mobile bidding with player stats, upcoming batters and the next bid](docs/screenshots/mobile.jpg) | ![Delhi Capitals squad grouped by role with salary and overseas markers](docs/screenshots/squad.jpg) | ![Sample DC results with Daryl Mitchell, the suggested starting eleven and four impact options](docs/screenshots/results.jpg) |
+| See the next players in the set. | Tap the bottom strip to open the roster. | Review the XI and export a PNG. |
 
-Run `npm test` from the root. Import Auction from server/auction.ts and pass the shared players and teams arrays. Each instance owns one independent room. Optional constructor settings are openingMs, resetMs, callMs and increments (ascending inclusive fromLakh and stepLakh pairs starting at zero).
+These screenshots come from a short demo auction. The results show Delhi Capitals after one purchase.
 
-Call start() for LIVE, then advance() to open a lot. After SOLD or UNSOLD, advance() opens the next lot, enters BREAK, or completes the auction. Call advance() again to leave BREAK. The accelerated round is a single group in original order.
+## Make the most of your purse
 
-Drive tick(ms) with elapsed milliseconds from a monotonic server clock. Tick before applying any command and keep the baseline current while paused. Only active lot time accumulates. A lot opens for 20 seconds, each valid bid resets to 10 seconds, and two 2-second calls follow expiry. Bids remain open during both calls. Fast mode runs at twice normal speed.
+- **Check the forecast.** On desktop, **My Squad** stays beside the bidding area. On mobile, tap the squad strip. “If you win” shows the projected purse and overseas count. Tap another franchise to scout its roster.
+- **Keep enough for 18 players.** Squads can have up to 25 players and eight overseas players. The game reserves ₹30 lakh for each player still needed to reach 18 after your purchase.
+- **Know the next bid.** The opening bid is the reserve price. After that, the increment depends on the current bid.
 
-bid(teamCode, amountLakh), tick(ms), skip() and end() return new events in order. Use snapshot() for current state and history(offset) for replay. Invalid bids throw without changing the lot. Use pause(), resume() and setSpeed('fast' or 'normal') for host controls. Skip and end settle any leading bid immediately. Skipping an unbid main lot sends it to the retry queue. End closes the auction even while paused. The caller handles host authorization and transport.
+| Current bid | Next increment |
+| --- | ---: |
+| Below ₹1 Cr | ₹5 L |
+| ₹1 Cr to below ₹2 Cr | ₹10 L |
+| ₹2 Cr to below ₹5 Cr | ₹20 L |
+| ₹5 Cr and above | ₹25 L |
 
-Current overseas count is eight minus overseasSlots. The purse reserve protects the minimum squad budget, without guaranteeing enough eligible players remain in the pool.
+For example, DC starts with 16 players and ₹39.50 Cr. The first purchase would bring DC to 17, so the maximum opening spend is ₹39.20 Cr. The remaining ₹30 L covers one more player.
 
-## Multiplayer
+## Host controls
 
-After building, run `npm start` and open http://localhost:3000. Create a room with 1–10 humans including the host. Share the invite link or ask friends to open the same site and enter the five-character code. When hosting locally, choose the Wi-Fi address if multiple interfaces appear. Friends must be able to reach the host on the same network and port. For remote play use one publicly reachable HTTPS Node instance with WebSocket support. The app does not publish itself.
+| Control | Effect |
+| --- | --- |
+| Speed | Switch between 1×, 2×, 3×, 4× and 5× for everyone. At 5× the opening timer is four seconds and a bid resets it to two. |
+| Review settings | Adjust preview durations or open bidding immediately with **Skip preview**. |
+| Pause / Resume | Freeze the auction clock while friends reconnect. |
+| Skip player | Settle the leading bid or send the unsold player to the accelerated round. |
+| Skip set | Settle the leading bid and move past the remaining players in that set. Skipped lots stay out of the accelerated round. |
+| Skip all uncapped players | Remove remaining uncapped lots, including retries. |
+| End auction | Settle any leading bid and open the results. |
 
-Each person locks one team and presses Ready. Once all human picks are in, all remaining franchises are bots. Start opens the first stats review. Results last 2.5 seconds and set breaks last 5 seconds at normal speed. Bots use the scouting and bidding rules below, checked against the same engine as humans.
+Unsold players get one more chance in the accelerated round. For a smoother experience on older phones, enable **Low graphics**. The audio controls adjust the crowd, bid sounds and auctioneer calls.
 
-The browser stores a private session token per room in local storage. Return with the same browser profile and site address to restore the seat. Names alone cannot reclaim a seat. A new connection using a valid token supersedes the previous connection. An offline guest without a pick releases their seat. Picked teams stay human until the host permanently assigns an offline team to a bot. Host privileges stay with the original session.
+## Run locally
 
-Room state lives in one process and disappears on restart or after six hours without accepted actions or auction progress. Heartbeats do not extend this period. Socket.IO uses intent acknowledgements, public state snapshots and periodic clock samples. Clients send the list number, round and exact offered price. The server determines identity, eligibility, timing and order of acceptance.
+Use Node.js 22.14+ and npm. Run these commands from a terminal.
 
-Run `npm test -- server/rooms.test.ts` for the loopback integration test. It uses three real Socket.IO clients and an injected server clock to exercise multiple lots and expiry without waiting hours.
-
-## Bot scouting and simulation
-
-Run `npm run simulate` for 20 complete fast-mode auctions using seed 2027. Add `-- --details` for all 200 team results. The simulation advances a virtual clock directly to bids and expiry, using the same BotDesk, Auction and input files as live rooms. Mean prices exclude unsold lots. A dash indicates no sales. The top ten ranks individual transactions across runs, so a player can appear more than once.
-
-Edit aggression and bluff frequency in server/bots.ts. Squad needs come from shared/squads.ts.
-
-The room shares a scouting signal across franchises, then applies individual opinions, role fit, budget and personality. A team keeps one bid ceiling per lot. Ordinary reaction times are 0.8–4 seconds. A late entry deliberately waits longer. Bluffs change timing only. No phantom bids are submitted. The model is tuned for gameplay and does not predict real auction prices.
-
-## Playing in a browser
-
-The game uses React Three Fiber for the auction hall. Low graphics skips the 3D scene and starts enabled on phones, coarse pointers and devices requesting reduced motion. Use the checkbox in the auction header to change it. The country icons are local SVGs. West Indies uses a cricket symbol. Photos are bundled locally. Missing photos show country-colored initials and a role icon. The squad dialog lists auction purchases. Live standings and exports include the retained roster.
-
-To test three people on one computer, run `npm run build` then `npm start`. Open http://localhost:3000 in the first tab, choose three humans and create a room. Open two fresh tabs manually and paste the first tab's address into both. Use three different display names and pick different teams. Click Ready in all three, then start from the host. Avoid Duplicate Tab because it can copy the original session. Each tab reconnects with its own session token. To return after closing a tab, enter the same name and room code from the same browser and origin.
-
-Check the next legal bid, leading team, countdown and feed. Tap a reaction to share it, or tap a franchise row to see its purchases. Skip settles the current leader, or marks the lot unsold if nobody bid. The host can assign a disconnected team to a bot from its squad dialog.
-
-## Offline player data
-
-Run `npm run fetch:players` at the root with Node 22.14+ before building. The committed dataset already works offline. The script skips completed records, checkpoints JSON under shared/data, writes JPEGs to client/public/players, and prints player-data-report.txt. Raw responses and the large Cricsheet archive stay under .player-cache and are ignored by Git. To reprocess cached source files use `npm run fetch:players -- --rebuild`. To refresh one player use `npm run fetch:players -- --only "Daryl Mitchell"`. Bulk match archives are reused. For a new bulk snapshot use an empty .player-cache and --rebuild. Build again after changing data. Never run the fetcher in a game request or a deployment startup command.
-
-Edit scripts/providers/config.ts to change priority. Wikipedia search requires a cricket description and birth-date match. Cricbuzz uses its public profile sitemap. ESPN profile IDs come from biographies where available. A blocked host is skipped. Photos from Commons carry individual author and license information in player-photos.json. Cricbuzz copyright and redistribution permissions have not been verified. Review these before public redistribution.
-
-[Cricsheet](https://cricsheet.org/) scorecards and register are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The script aggregates match records, excludes super overs and computes recent batting innings or bowling figures, latest first. Recorded T20s are archive totals and may omit competitions. They are kept separate from career totals. Full requires all requested career metrics, five form results and season data. Partial and missing profiles display only basic available statistics and auction-list information. A dash means unknown. No zeroes are invented for missing PDF cells.
-
-Manual overrides in shared/data/overrides.json use a lowercase player slug. Example values below are illustrative. After editing, run the fetch command and build. All override fields are optional.
-
-```json
-{
-  "bevon-jacobs": {
-    "photoUrl": "https://example.org/portrait.jpg",
-    "credit": "Photographer name",
-    "license": "Permission details",
-    "stats": { "t20": { "matches": 60, "runs": 1296 }, "recent": ["39(23)"] }
-  }
-}
+```sh
+git clone https://github.com/pradyot29/ipl-auction.git
+cd ipl-auction
+npm ci
+npm run dev
 ```
 
-The host can set capped, uncapped and fast review durations from 1 to 120 seconds in Review settings. Associates use the uncapped time. Changing speed or settings keeps the fraction left in the current review. Skip preview opens bidding without placing a bid. During bidding, Skip settles the lot. Team fit uses the estimated role gaps configured in server/bots.ts and updates on purchases. The entire stats dataset ships with the client. Only same-origin local JPEGs are preloaded.
+Open the URL printed by Vite. For a production-style run, stop the development servers and use the following commands.
 
-## Live and final screens
+```sh
+npm run build
+npm start
+```
 
-In the lobby, open Shortlist to search or star players. This private list is stored per room and display name on the device. Press Space during bidding when the page has focus. Inputs, other focused buttons and open dialogs keep their own keyboard behavior. Sound is generated locally via Web Audio after a user gesture. The optional auctioneer requires an installed English speech voice. Background tabs silence the audio effects.
+Open [localhost:3000](http://localhost:3000). Express serves the built client and Socket.IO on the same port. Set `PORT` to override the default. Check [the live health endpoint](https://ipl-auction-p84n.onrender.com/health) for service status.
 
-Skip player closes the lot and honors a current bid. Skip all uncapped players is permanent for the room. It settles any current uncapped lot and removes remaining uncapped players from both rounds, including previous unsold retries. Capped and associate players are unaffected. Shortening an auction can leave teams below 18.
+### Project guide
 
-The original 282 PDF entries keep their list numbers. shared/data/availability.json excludes Jake Fraser-McGurk from the 281 eligible lots. Run python scripts/retained.py with pdfplumber and the retention PDF in resources after changing removals. The parser preserves editable role and bowlingType values in shared/data/retained.json. Run npm run summary to verify active squads. Role groupings are estimates, editable in shared/data/retained.json. The balance score sums the overlap of actual and target role shares and rounds to 100 points. Best squad requires 18 players. Auction MVP goes to the highest purchase price, including ties. Buy assessments compare percentage premiums above reserve, not performance. Download each final squad as a local PNG from the results screen.
+| Directory | What’s inside |
+| --- | --- |
+| [client](client/) | React, TypeScript, Vite, Tailwind and a Three.js auction hall rendered with React Three Fiber |
+| [server](server/) | Express, Socket.IO, authoritative auction timers, bid validation, rooms and bots |
+| [shared](shared/) | Player data, retained squads, franchise budgets, lineup selection and event types |
+| [scripts](scripts/) | PDF extraction, offline data collection, simulations and multiplayer checks |
 
-## QA and mobile performance
+| Command | Purpose |
+| --- | --- |
+| `npm run summary` | Validate the active player pool, sets and franchise totals |
+| `npm test` | Run Vitest unit and multiplayer integration tests |
+| `npm run lint` | Check TypeScript and JavaScript with ESLint |
+| `npm run simulate` | Simulate 20 all-bot auctions |
+| `npm run qa:auction -- --5x` | Run a full auction with three simulated humans and seven bots at 5× |
 
-Run `npm run qa:auction` for the reproducible three-client, seven-bot Socket.IO test. It runs the full main and accelerated auctions in fast mode on loopback with an injected clock. It compares each broadcast across all clients, checks sequential revisions, and independently reconciles every balance, overseas count and squad size. Run `npm test` for reconnect, pause, race, expiry, input and other regression tests. A bid at the first zero can still win during calls. At the final hammer deadline the sale is settled first.
+### Hosting
 
-The bid limit is five attempts per rolling second per seat, including rejected attempts. Reconnecting keeps that window. Chat accepts only the six reaction options. Names are normalized and limited to 24 characters. Use Low graphics for 2D. On phones, turning Low graphics off selects 3D Lite with batched geometry and reduced rendering resolution. If sustained rendering drops below 30 FPS for two consecutive two-second samples, full 3D switches to Lite and Lite switches to 2D.
+The [Dockerfile](Dockerfile) builds the client and server together. On Render, choose **New → Blueprint**, connect the repository and select [render.yaml](render.yaml) on the main branch. Keep one instance because rooms are in memory. The Blueprint sets `NODE_ENV=production` and Render supplies `PORT`. Avoid redeploying during a game.
 
-## Deploy on Render
+### Data and credits
 
-Use New > Blueprint, connect pradyot29/ipl-auction, choose main and render.yaml at the root, then Deploy Blueprint. Keep the single Free Docker service. NODE_ENV=production is in the Blueprint. Render supplies PORT and RENDER automatically. No secrets or client URL are needed.
+The [auction list](shared/data/players.json) preserves all 282 original list numbers. [Availability settings](shared/data/availability.json) exclude Jake Fraser-McGurk from bidding and record two post-retention departures. The ten teams start with 182 active retained players. [Squad roles](shared/data/retained.json) are editable estimates. The [lineup selector](shared/lineup.ts) weighs role coverage and player prices, with up to four overseas starters.
 
-The Node 20 image builds the app and runs npm start. Node 20 is end-of-life, so plan a runtime upgrade. Express serves the UI and /health on the same origin as Socket.IO. One process holds all rooms in memory. Sticky sessions are unnecessary. Restarts, sleep and redeploys clear rooms. Avoid pushing during play.
+The game reads local photos and statistics. **Recorded T20s** covers available [Cricsheet](https://cricsheet.org/) scorecards, aggregated under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coverage can differ from career totals. A dash means the value is unavailable. See [player statistics](shared/data/player-stats.json) and [photo credits and licenses](shared/data/player-photos.json). The screenshots include a resized [Bevon Jacobs photograph by JaumeBG](https://commons.wikimedia.org/wiki/File:Bevon_Jacobs.jpg), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Open the HTTPS URL several minutes early after 15 minutes of inactivity. Check /health for {"ok":true}, create a two-person room and join from a phone on cellular data. Pick different teams, ready up and check the countdown, bids, purse changes and reconnect across several lots.
+<details>
+<summary>Refresh player data or regenerate the lists</summary>
 
-Public builds include only credited Commons photos. Missing photos use avatars. The original PDF is only needed for re-parsing and is excluded from Git.
+The committed data is ready to play. Run the fetcher separately from the game server and rebuild after updates.
+
+```sh
+npm run fetch:players -- --only "Daryl Mitchell"
+npm run fetch:players
+npm run build
+```
+
+Edit [overrides](shared/data/overrides.json) by player slug or change [provider priority](scripts/providers/config.ts). The fetcher caches responses in `.player-cache`. Review photo permissions before publishing refreshed files.
+
+To regenerate the lists, place the original auction and retention PDFs in `resources/`. They are excluded from Git. Install `pdfplumber` in a Python virtual environment, then run `python scripts/parse.py`, `python scripts/retained.py` and `npm run summary`. Check the retained roles after parsing.
+
+</details>
+
+---
+
+An unofficial cricket auction simulator for friends. No affiliation with the IPL, BCCI or any franchise.
