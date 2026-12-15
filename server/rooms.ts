@@ -150,6 +150,11 @@ class Room {
         check(host, 'Host only')
         check(g.phase !== 'COMPLETE', 'Auction complete')
         switch (a.type) {
+          case 'skip_set':
+            check(g.player?.setNo===a.setNo&&g.round===a.round,'Set changed')
+            this.auction.skipSet()
+            this.schedule()
+            break
           case 'skip_uncapped':
             this.auction.skipUncapped()
             if(g.phase!==this.auction.snapshot().phase||g.player?.listNo!==this.auction.snapshot().player?.listNo)this.schedule()

@@ -47,6 +47,8 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
     for(let i=0;i<3;i++) await ok(i,{type:'ready'})
     await ok(0,{type:'start'})
     await wait(()=>states.every(s=>s.game.phase==='PREVIEW'&&s.endsAt===time+25000))
+    expect(await send(1,{type:'skip_set',round:'main',setNo:1})).toEqual({error:'Host only'})
+    expect(await send(0,{type:'skip_set',round:'main',setNo:2})).toEqual({error:'Set changed'})
     expect(await send(1,{type:'skip_uncapped'})).toEqual({error:'Host only'})
     expect(await send(1,{type:'skip_preview'})).toEqual({error:'Host only'})
     expect(await send(1,{type:'place_bid',listNo:1,round:'main',amountLakh:200})).toEqual({error:'Bidding locked during preview'})
@@ -132,4 +134,3 @@ it('3 humans and 7 bots complete multiple lots, reconnect, replace and expire', 
     await server.io.close()
   }
 })
-

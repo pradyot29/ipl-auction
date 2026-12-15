@@ -154,9 +154,14 @@ export default function Game({s,name,connected,send,offset}:Props){
         </div>
         <Credits p={p}/>
         {preview&&<div className="reviewbase">{setName(p.setCode)} · Base {money(p.reservePriceLakh)}</div>}
-        {preview&&<Review s={s} p={p} name={name}/>}
-        <dl>{[['Batting',p.battingStyle],['Bowling',p.bowlingStyle??'—'],['Test / ODI / T20',[p.testCaps,p.odiCaps,p.t20Caps].map(n=>n??'–').join(' / ')],['IPL 2026',p.ipl2026Team??'—']].filter(([,value],index)=>!preview||(index<2&&value!=='—')).map(([label,text])=>
-          <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        <Review p={p}/>
+        <section className="set-queue">
+          <h4>Up next · {p.setCode} · {g.remainingSet.length} left</h4>
+          {g.remainingSet.length?<ol key={g.round+p.listNo}>{g.remainingSet.map((id,i)=>{
+            const q=pool[id-1]
+            return <li key={id}>{i+1}. {q.firstName} {q.surname}</li>
+          })}</ol>:<span>Last player in this set</span>}
+        </section>
         {!preview&&<div className="prices"><div><p>Base price</p>{money(p.reservePriceLakh)}</div>
           <div><p>{sold?'Sold price':'Current bid'} {lead&&'· '+lead.code}</p><em>{g.leader?money(g.leader.amountLakh):'No bids'}</em></div></div>}
         <button className="primary offer" disabled={!!reason} aria-keyshortcuts="Space" onClick={bid}>
@@ -168,6 +173,10 @@ export default function Game({s,name,connected,send,offset}:Props){
         <button onClick={()=>send({type:g.paused?'resume':'pause'})}>{g.paused?'Resume':'Pause'}</button>
         {preview&&<button disabled={g.paused} className="primary" onClick={()=>send({type:'skip_preview'})}>Skip preview</button>}
         <button disabled={g.paused||(!price&&!preview)} onClick={()=>send({type:'skip'})}>Skip player</button>
+        <button disabled={g.paused||(!price&&!preview&&g.phase!=='BREAK')} onClick={()=>{
+          if(confirm('Skip the rest of '+p.setCode+'? Any leading bid wins. Skipped players will not return in the accelerated round.'))
+            send({type:'skip_set',setNo:p.setNo,round:g.round})
+        }}>Skip set</button>
         <button disabled={g.paused||g.omitUncapped} onClick={()=>confirm('Skip all remaining uncapped players, including retries? An active uncapped leader wins immediately. This cannot be undone.')&&send({type:'skip_uncapped'})}>{g.omitUncapped?'Uncapped skipped':'Skip all uncapped players'}</button>
         <PreviewSettings s={s} send={send}/>
         <button onClick={()=>send({type:'speed',speed:g.speed==='fast'?'normal':'fast'})}>{g.speed==='fast'?'1× Normal':'2× Fast'}</button>

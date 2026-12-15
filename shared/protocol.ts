@@ -29,6 +29,7 @@ export function cleanName(raw:string){
   return raw.normalize('NFKC').replace(/\s+/gu,' ').trim()
 }
 export type Intent =
+  | {type:'skip_set';setNo:number;round:AuctionEvent['round']}
   | {type:'skip_uncapped'}
   | {type:'settings'; preview:State['game']['preview']}
   | {type:'skip_preview'}

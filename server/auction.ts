@@ -37,7 +37,7 @@ type Speed = 'normal' | 'fast'
 type Bid = { team: TeamCode; amountLakh: number }
 type Call = 'GOING_ONCE' | 'GOING_TWICE'
 type Detail = { type: Call } | ({ type: 'BID' | 'SOLD' } & Bid)
-  | { type: 'UNSOLD'; reason: 'timeout' | 'skip' | 'end' }
+  | { type: 'UNSOLD'; reason: 'timeout' | 'skip' | 'skip_set' | 'end' }
 export type AuctionEvent = Detail & {
   listNo: number
   round: 'main' | 'accelerated'
@@ -107,6 +107,8 @@ export class Auction {
       round: this.round, leader: this.leader, call: this.call,
       remainingMs: this.previewing?this.remaining:this.remaining / this.rate,
       preview:this.config.preview,previewMs:this.previewing?this.reviewMs:0,
+      remainingSet:this.phase==='COMPLETE'?[]:this.pool.slice(this.cursor+1)
+        .filter(p=>p.setNo===this.player?.setNo).map(p=>p.listNo),
       upcoming:this.pool.slice(this.cursor+1,this.cursor+4).map(p=>p.listNo),
       nextBidLakh: this.phase === 'LOT_ACTIVE' ? this.price : null,
       teams: this.teams.map(t => ({ ...t, overseasPlayers: 8 - t.overseasSlots,
@@ -211,7 +213,7 @@ export class Auction {
     return before === this.log.length ? [] : this.history(before)
   }
 
-  private close(reason: 'timeout' | 'skip' | 'end') {
+  private close(reason: 'timeout' | 'skip' | 'skip_set' | 'end') {
     this.remaining = 0
     this.call = null
     if (this.leader) {
@@ -224,7 +226,7 @@ export class Auction {
     } else {
       this.phase = 'UNSOLD'
       this.record({ type: 'UNSOLD', reason })
-      if (this.round === 'main' && reason !== 'end' && !(this.omitUncapped&&this.player.capStatus==='Uncapped')) this.retry.push(this.player)
+      if (this.round === 'main' && reason !== 'end' && reason !== 'skip_set' && !(this.omitUncapped&&this.player.capStatus==='Uncapped')) this.retry.push(this.player)
     }
   }
 
@@ -242,6 +244,21 @@ export class Auction {
     this.require('PREVIEW','LOT_ACTIVE')
     this.close('skip')
     return this.history(this.log.length - 1)
+  }
+  skipSet(){
+    this.require('PREVIEW','LOT_ACTIVE','BREAK')
+    const set=this.player.setNo
+    const start=this.cursor+1
+    let end=start
+    while(end<this.pool.length&&this.pool[end].setNo===set)end++
+    this.pool.splice(start,end-start)
+    if(this.phase==='BREAK'){
+      this.phase='UNSOLD'
+      this.advance()
+      return
+    }
+    // Settle the current bid but keep skipped lots out of accelerated bidding.
+    this.close('skip_set')
   }
   skipUncapped(){
     this.require('PREVIEW','LOT_ACTIVE','BREAK','SOLD','UNSOLD')

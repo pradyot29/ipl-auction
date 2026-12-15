@@ -277,3 +277,22 @@ it('seeds DC, skips withdrawals and settles once into an isolated snapshot',()=>
     expect(team.squad.filter(p=>p.source==='retained'&&p.isOverseas)).toHaveLength(8-teams.find(t=>t.code===team.code)!.overseasSlots)
   }
 })
+
+it('shows eligible names in set order and settles a bid when skipping the set',()=>{
+  const a=new Auction(players,teams)
+  a.start();a.advance()
+  expect(a.snapshot().remainingSet).toEqual(players.filter(p=>p.setNo===1&&p.listNo!==1).map(p=>p.listNo))
+  a.skipPreview();a.bid('DC',200);a.skipSet()
+  expect(a.snapshot()).toMatchObject({phase:'SOLD',remainingSet:[],leader:{team:'DC'}})
+  a.advance()
+  expect(a.snapshot()).toMatchObject({phase:'BREAK',player:{setNo:2}})
+  a.skipSet()
+  expect(a.snapshot()).toMatchObject({phase:'BREAK',player:{setNo:3}})
+})
+it('keeps earlier unsold players but excludes skipped lots from retries',()=>{
+  const a=new Auction(players.slice(0,4),teams)
+  a.start();a.advance();a.skip();a.advance();a.skipSet();a.advance()
+  expect(a.snapshot()).toMatchObject({round:'accelerated',player:{listNo:1},remainingSet:[]})
+  a.skipSet()
+  expect(a.snapshot().phase).toBe('COMPLETE')
+})
