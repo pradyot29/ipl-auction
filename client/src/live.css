@@ -66,3 +66,10 @@
   .arena .viewport .live{max-width:85%}
   .arena .limit{overflow-wrap:anywhere}
 }
+
+.controls select{width:auto;padding:6px 9px;color:white;border:1px solid #415675;background:#132742;border-radius:8px;font-weight:700}
+.selection h4{color:#bafd66;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin:15px 0 5px}
+.pick-row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid #243650}
+.pick-row span{font-size:11px;color:#96b8eb}
+.pick-row small{color:#ffd279}
+.pick-row strong{font-size:13px}

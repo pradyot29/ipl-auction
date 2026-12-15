@@ -1,3 +1,4 @@
+import {rates,isSpeed} from '../../shared/speed'
 import {Roster} from './Roster'
 import {players} from '../../shared/index'
 import {Live,stars} from './Live'
@@ -29,7 +30,7 @@ function Timer({s,offset}:Pick<Props,'s'|'offset'>){
   useEffect(()=>{const id=setInterval(()=>setNow(Date.now()),80);return ()=>clearInterval(id)},[])
   const g=s.game
   const ms=s.endsAt===null?g.remainingMs:Math.max(0,s.endsAt-now-offset)
-  const duration=g.phase==='PREVIEW'?g.previewMs:(g.phase==='BREAK'?5000:g.phase!=='LOT_ACTIVE'?2500:g.call?2000:g.leader?10000:20000)/(g.speed==='fast'?2:1)
+  const duration=g.phase==='PREVIEW'?g.previewMs:(g.phase==='BREAK'?5000:g.phase!=='LOT_ACTIVE'?2500:g.call?2000:g.leader?10000:20000)/rates[g.speed]
   return <div className="timer" style={{color:ms<4000?'#ff9972':'#bafd66'}}>
     <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="#33405c"/>
     <circle cx="24" cy="24" r="21" stroke="currentColor" pathLength="100" strokeDasharray="100" strokeDashoffset={100-100*Math.min(1,ms/duration)}/></svg>
@@ -118,7 +119,7 @@ export default function Game({s,name,connected,send,offset}:Props){
   return <>
     <header className="scorebar">
       <div className="brand">IPL <em>AUCTION</em><p>ROOM {s.code}</p></div>
-      <div className="settitle">{p?<><small>{g.round==='accelerated'?'ACCELERATED · ':''}LOT {players.findIndex(q=>q.listNo===p.listNo)+1} / {players.length} · {g.speed.toUpperCase()}</small>
+      <div className="settitle">{p?<><small>{g.round==='accelerated'?'ACCELERATED · ':''}LOT {players.findIndex(q=>q.listNo===p.listNo)+1} / {players.length} · {rates[g.speed]}×</small>
         <h3>Set {p.setNo} – {setName(p.setCode)} ({p.setCode})</h3></>:<h3>Auction complete</h3>}</div>
       <div className="graphics">
         {!low&&<label><input type="checkbox" checked={lite} onChange={e=>setLite(e.target.checked)}/>3D Lite</label>}
@@ -179,7 +180,10 @@ export default function Game({s,name,connected,send,offset}:Props){
         }}>Skip set</button>
         <button disabled={g.paused||g.omitUncapped} onClick={()=>confirm('Skip all remaining uncapped players, including retries? An active uncapped leader wins immediately. This cannot be undone.')&&send({type:'skip_uncapped'})}>{g.omitUncapped?'Uncapped skipped':'Skip all uncapped players'}</button>
         <PreviewSettings s={s} send={send}/>
-        <button onClick={()=>send({type:'speed',speed:g.speed==='fast'?'normal':'fast'})}>{g.speed==='fast'?'1× Normal':'2× Fast'}</button>
+        <label>Speed <select aria-label="Auction speed" value={g.speed} onChange={e=>{
+          const speed=e.target.value
+          if(isSpeed(speed))send({type:'speed',speed})
+        }}>{Object.entries(rates).map(([id,n])=><option key={id} value={id}>{n}×</option>)}</select></label>
         <button onClick={()=>confirm('End the auction and settle the leading bid?')&&send({type:'end'})}>End auction</button>
       </nav>}
     </div>:null}

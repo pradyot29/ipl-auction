@@ -1,3 +1,4 @@
+import {lineup,position} from '../../shared/lineup'
 import type {State} from '../../shared/protocol'
 import pool from '../../shared/data/players.json'
 
@@ -29,10 +30,21 @@ export function rankings(s:State){
   }).sort((a,b)=>Number(b.t.players>=18)-Number(a.t.players>=18)||b.score-a.score)
 }
 type Row=ReturnType<typeof rankings>[number]
+function Selection({team}:{team:Row['t']}){
+  const {xi,subs}=lineup(team.squad)
+  return <div className="selection">
+    {([['Suggested playing XI',xi],['Impact options',subs]] as const).map(([title,list])=>
+      <div key={title}><h4>{title}</h4>
+        {list.map((p,i)=><div className="pick-row" key={p.name}>
+          <span>{i+1}</span><strong>{p.name} {p.isOverseas&&<small>OS</small>}</strong><span>{position(p)}</span>
+        </div>)}
+      </div>)}
+  </div>
+}
 function exportSquad(row:Row){
   const canvas=document.createElement('canvas')
   canvas.width=1080
-  canvas.height=520+row.t.players*48
+  canvas.height=1120+row.t.players*48
   const ctx=canvas.getContext('2d')!
   const {t,owner,score,spent,buys,original}=row
   ctx.fillStyle='#081429'
@@ -65,6 +77,11 @@ function exportSquad(row:Row){
     }
   })
   draw('Auction spend only    /    Estimated primary roles',60,y+35,23,'#98acc9')
+  const {xi,subs}=lineup(t.squad)
+  for(const [title,list,x] of [['SUGGESTED PLAYING XI',xi,60],['IMPACT OPTIONS',subs,570]] as const){
+    draw(title,x,y+105,27,'#bafd66')
+    list.forEach((p,i)=>draw((i+1)+'. '+p.name+' · '+position(p)+(p.isOverseas?' · OS':''),x,y+155+i*43,24,'#eff5ff',455))
+  }
   const link=document.createElement('a')
   link.href=canvas.toDataURL('image/png')
   link.download='IPL-2027-'+t.code+'.png'
@@ -88,6 +105,7 @@ export default function Results({s}:{s:State}){
     </div>
     <p>Balance measures how closely estimated roles match 25% batters, 10% keepers, 25% all-rounders and 40% bowlers. Teams need 18 players to qualify.</p>
     {done&&<p>Best and worst buys compare the lowest and highest percentage premiums over base price. Equal premiums have no worst buy.</p>}
+    {done&&<p>Suggested teams balance batting, keeping, pace and spin using prices as a guide. OS means overseas. Choose one of the four impact options.</p>}
     <div className="results-grid">{rows.map(r=><article key={r.t.code} style={{borderTop:'4px solid '+r.t.primaryColor}}>
       <div className="between"><h3>{r.t.code} · {r.owner}</h3><small>{r.score}/100</small></div>
       <p>{r.t.players}/25 players · {r.t.overseasPlayers}/8 overseas</p>
@@ -96,6 +114,7 @@ export default function Results({s}:{s:State}){
       <div className="between">{r.counts.map((n,i)=><span key={i} style={{color:colors[i]}}>{labels[i]} {n}</span>)}</div>
       <p>Top price · {r.top?r.top.name+' · '+money(r.top.price):'No purchases'}</p>
       {done&&<><p>Best buy · <Buy buy={r.best}/></p><p>Worst buy · <Buy buy={r.worst}/></p></>}
+      {done&&<Selection team={r.t}/>}
       <details><summary>View squad ({r.t.players})</summary>
         {roles.map(role=><div key={role}><small>{role}</small><p>{r.original[role].join(', ')}</p>
           {r.buys.filter(b=>b.role===role).map(b=><div key={b.name}>{b.name} · {money(b.price)}</div>)}</div>)}

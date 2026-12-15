@@ -38,7 +38,7 @@ export type Intent =
   | { type: 'join'; name: string; code: string; token?: string }
   | { type: 'pick' | 'replace'; team: TeamCode }
   | { type: 'place_bid'; listNo: number; round: AuctionEvent['round']; amountLakh: number }
-  | { type: 'speed'; speed: 'normal' | 'fast' }
+  | { type: 'speed'; speed: import('./speed.js').Speed }
   | { type: 'ready' | 'start' | 'pause' | 'resume' | 'skip' | 'end' }
 
 export type Reply = { error: string } | { code: string; name: string; token: string }

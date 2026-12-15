@@ -33,7 +33,7 @@ export function maxAllowedBid(team: Pick<Team, 'players' | 'purseLakh'>) {
 }
 
 type Phase = 'LOBBY' | 'LIVE' | 'PREVIEW' | 'LOT_ACTIVE' | 'SOLD' | 'UNSOLD' | 'BREAK' | 'COMPLETE'
-type Speed = 'normal' | 'fast'
+import {rates,type Speed} from '../shared/speed.js'
 type Bid = { team: TeamCode; amountLakh: number }
 type Call = 'GOING_ONCE' | 'GOING_TWICE'
 type Detail = { type: Call } | ({ type: 'BID' | 'SOLD' } & Bid)
@@ -82,11 +82,11 @@ export class Auction {
   }
 
   private get player() { return this.pool[this.cursor] }
-  private get rate() { return this.speed === 'fast' ? 2 : 1 }
+  private get rate() { return rates[this.speed] }
   get previewing(){return this.phase==='PREVIEW'}
   private get reviewMs(){
-    const key=this.speed==='fast'?'fast':this.player.capStatus==='Capped'?'capped':'uncapped'
-    return this.config.preview[key]*1000
+    const key=this.rate>1?'fast':this.player.capStatus==='Capped'?'capped':'uncapped'
+    return this.config.preview[key]*1000*(this.rate>1?2/this.rate:1)
   }
   configurePreview(settings:PreviewSettings){
     if(!settings||![settings.capped,settings.uncapped,settings.fast].every(n=>positive(n)&&n<=120))

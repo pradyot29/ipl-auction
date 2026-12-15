@@ -1,3 +1,4 @@
+import {rates,isSpeed} from '../shared/speed.js'
 import { BotDesk, type Plan } from './bots.js'
 import { sameOrigin } from './origin.js'
 import { cleanName, emojis } from '../shared/protocol.js'
@@ -64,9 +65,9 @@ class Room {
 
   private schedule() {
     const game = this.auction.snapshot()
-    const fast = game.speed === 'fast'
-    this.transition = game.phase === 'BREAK' ? (fast ? 2500 : 5000)
-      : ['SOLD','UNSOLD'].includes(game.phase) ? (fast ? 1250 : 2500) : 0
+    const rate = rates[game.speed]
+    this.transition = game.phase === 'BREAK' ? 5000/rate
+      : ['SOLD','UNSOLD'].includes(game.phase) ? 2500/rate : 0
     this.desk.settle(game)
     this.queueBot(game)
   }
@@ -182,9 +183,9 @@ class Room {
             this.queueBot()
             break
           case 'speed':
-            check(a.speed === 'normal' || a.speed === 'fast', 'Invalid speed')
+            check(isSpeed(a.speed), 'Invalid speed')
             if (a.speed !== g.speed) {
-              this.transition *= a.speed === 'fast' ? 0.5 : 2
+              this.transition *= rates[g.speed]/rates[a.speed]
               this.auction.setSpeed(a.speed)
               this.queueBot()
             }

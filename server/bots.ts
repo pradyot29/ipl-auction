@@ -1,3 +1,4 @@
+import {rates} from '../shared/speed.js'
 import {gaps as roleGaps,retained} from '../shared/squads.js'
 import type { State } from '../shared/protocol.js'
 import type { Player, TeamCode } from '../shared/types.js'
@@ -120,8 +121,9 @@ export class BotDesk {
       // A bluff feigns hesitation or a quick counter, never a fake or unaffordable bid.
       const bluff = this.random() < profile.bluff
       const late = this.random() < (bluff ? .55 : .09)
-      const reaction = 800 + Math.floor(3200 * this.random() ** (bluff ? 3 : .7 + profile.aggression))
-      const delayMs = late ? Math.max(reaction, game.remainingMs - 400 - Math.floor(this.random()*900)) : reaction
+      const rate=rates[game.speed]
+      const reaction = (800 + Math.floor(3200 * this.random() ** (bluff ? 3 : .7 + profile.aggression)))/rate
+      const delayMs = late ? Math.max(reaction, game.remainingMs - (400 + Math.floor(this.random()*900))/rate) : reaction
       if (!first || delayMs < first.delayMs) first = { team:t.code, price, delayMs, ceiling, late }
     }
     return first

@@ -1,3 +1,4 @@
+import {rates} from '../../shared/speed'
 import {useEffect,useRef,useState} from 'react'
 import type {State} from '../../shared/protocol'
 import {money,setName} from './format'
@@ -14,11 +15,12 @@ function stopCall(){
   currentCall?.stop()
   currentCall=undefined
 }
-function announce(stage:keyof typeof calls){
+function announce(stage:keyof typeof calls,rate:number){
   const buffer=clips.get(calls[stage])
   if(!ctx||!buffer||muted||!level||document.hidden)return
   const source=ctx.createBufferSource()
   source.buffer=buffer
+  source.playbackRate.value=Math.max(1,rate*.4)
   source.connect(output)
   source.start(ctx.currentTime+(stage==='SOLD'?.08:0))
   currentCall=source
@@ -123,26 +125,26 @@ export function Live({s,offset}:{s:State;offset:number}){
     if(last.current===g.eventCount)return
     last.current=g.eventCount
     stopCall()
-    if(g.phase==='LOT_ACTIVE'&&g.call&&e?.type===g.call)announce(g.call)
+    if(g.phase==='LOT_ACTIVE'&&g.call&&e?.type===g.call)announce(g.call,rates[g.speed])
     if(e?.type==='BID'){note(880,.23);note(1320,.31,.055)}
     if(e?.type==='SOLD'||e?.type==='UNSOLD'){
       note(820,.085,0,.46,145,'triangle')
       note(175,.29,.012,.55,61)
       if(e.type==='SOLD'&&g.phase==='SOLD'){
-        announce('SOLD')
+        announce('SOLD',rates[g.speed])
         ;[392,494,587,784,988].forEach((n,i)=>note(n,.62,.65+i*.11,.24,n,'triangle'))
       }
     }
-  },[s.recent,g.eventCount,g.phase,g.call])
+  },[s.recent,g.eventCount,g.phase,g.call,g.speed])
   useEffect(()=>{
     if(g.phase!=='LOT_ACTIVE'||g.call||!s.endsAt||g.paused)return
     const id=setTimeout(()=>{
       setWarning(key)
       note(146,.82,0,.24,112,'triangle')
       note(220,.65,.23,.15,230)
-    },Math.max(0,s.endsAt-offset-Date.now()-4999))
+    },Math.max(0,s.endsAt-offset-Date.now()-4999/rates[g.speed]))
     return ()=>clearTimeout(id)
-  },[key,g.phase,g.call,s.endsAt,g.paused,offset])
+  },[key,g.phase,g.call,s.endsAt,g.paused,offset,g.speed])
   useEffect(()=>{
     if(g.call||g.phase==='SOLD'||!talk||quiet||document.hidden||!window.speechSynthesis)return
     const synth=window.speechSynthesis

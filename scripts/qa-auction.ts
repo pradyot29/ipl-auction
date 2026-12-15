@@ -5,6 +5,7 @@ import { attachRooms } from '../server/rooms'
 import { players,teams } from '../shared/index'
 import type { Intent, Requests, State, Updates } from '../shared/protocol'
 
+const speed=process.argv.includes('--5x')?'5x':'fast'
 let now=100000, seed=2027
 const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
 const http=createServer()
@@ -45,7 +46,7 @@ async function synchronized(){
   assert.deepEqual(b,s)
   assert.deepEqual(c,s)
   const g=s.game
-  assert.equal(g.speed,'fast')
+  assert.equal(g.speed,speed)
   assert.equal(s.bots.length,7)
   assert.equal(g.paused,false)
   const p=g.player
@@ -88,7 +89,7 @@ try{
     await send(i,{type:'pick',team:codes[i]})
     await send(i,{type:'ready'})
   }
-  await send(0,{type:'speed',speed:'fast'})
+  await send(0,{type:'speed',speed})
   await Promise.all(clients.map(c=>c.timeout(4000).emitWithAck('clock')))
   for(const q of inbox){assert.equal(q.at(-1)?.revision,sent);q.length=0}
   revision=sent
@@ -102,7 +103,7 @@ try{
     if(price&&!g.call&&g.leader?.team!==t.code&&t.slots&&(!p.isOverseas||t.overseasSlots)&&
       price<=t.maxAllowedBid&&price<=p.reservePriceLakh*2&&
       (p.listNo%4===0||t.players<18||p.listNo>160)){
-      now+=400
+      now+=speed==='5x'?150:400
       await send(who,{type:'place_bid',listNo:p.listNo,round:g.round,amountLakh:price})
     }else{
       for(let n=0;sent===revision;n++){
