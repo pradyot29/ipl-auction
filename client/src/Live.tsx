@@ -7,6 +7,18 @@ let ctx:AudioContext|undefined, output:GainNode, crowd:GainNode
 let level=Number(localStorage.getItem('ipl-volume')??.45)
 let muted=localStorage.getItem('ipl-muted')==='yes'
 let active=false
+let soldClip:Promise<AudioBuffer|null>|undefined
+function announceSale(){
+  if(!ctx||!soldClip||muted||!level||document.hidden)return
+  const audio=ctx
+  void soldClip.then(buffer=>{
+    if(!buffer||muted||document.hidden)return
+    const source=audio.createBufferSource()
+    source.buffer=buffer
+    source.connect(output)
+    source.start(audio.currentTime+.08)
+  })
+}
 function mix(){
   if(!ctx)return
   const audible=!muted&&!document.hidden
@@ -17,6 +29,9 @@ function unlock(){
   if(!window.AudioContext)return
   if(!ctx){
     ctx=new AudioContext()
+    const audio=ctx
+    soldClip=fetch('/sold.wav').then(r=>r.arrayBuffer()).then(data=>audio.decodeAudioData(data))
+    .catch(()=>null)
     output=ctx.createGain()
     output.gain.value=0
     output.connect(ctx.destination)
@@ -104,9 +119,12 @@ export function Live({s,offset}:{s:State;offset:number}){
     if(e?.type==='SOLD'||e?.type==='UNSOLD'){
       note(820,.085,0,.46,145,'triangle')
       note(175,.29,.012,.55,61)
-      if(e.type==='SOLD') [392,494,587,784,988].forEach((n,i)=>note(n,.62,.18+i*.11,.24,n,'triangle'))
+      if(e.type==='SOLD'&&g.phase==='SOLD'){
+        announceSale()
+        ;[392,494,587,784,988].forEach((n,i)=>note(n,.62,.65+i*.11,.24,n,'triangle'))
+      }
     }
-  },[s.recent,g.eventCount])
+  },[s.recent,g.eventCount,g.phase])
   useEffect(()=>{
     if(g.phase!=='LOT_ACTIVE'||g.call||!s.endsAt||g.paused)return
     const id=setTimeout(()=>{
@@ -117,7 +135,7 @@ export function Live({s,offset}:{s:State;offset:number}){
     return ()=>clearTimeout(id)
   },[key,g.phase,g.call,s.endsAt,g.paused,offset])
   useEffect(()=>{
-    if(!talk||quiet||document.hidden||!window.speechSynthesis)return
+    if(g.phase==='SOLD'||!talk||quiet||document.hidden||!window.speechSynthesis)return
     const synth=window.speechSynthesis
     const voice=synth.getVoices().find(v=>v.localService&&v.lang.startsWith('en'))
     if(!voice)return
@@ -127,7 +145,7 @@ export function Live({s,offset}:{s:State;offset:number}){
     speech.rate=1.14
     synth.speak(speech)
     return ()=>synth.cancel()
-  },[line,quiet,talk,volume])
+  },[line,quiet,talk,volume,g.phase])
   return <section className="booth"><div className="comment"><small>AUCTIONEER</small><span key={line}>{line}</span></div>
     <div className="sound"><button onClick={()=>{
       muted=!muted;setQuiet(muted);localStorage.setItem('ipl-muted',muted?'yes':'no');mix()
