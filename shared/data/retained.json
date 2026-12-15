@@ -1,0 +1,284 @@
+{
+  "CSK": {
+    "BATTER": [
+      "Ayush Mhatre",
+      "Dewald Brevis",
+      "Ruturaj Gaikwad",
+      "Sarfaraz Khan"
+    ],
+    "WICKETKEEPER": [
+      "Kartik Sharma",
+      "Sanju Samson",
+      "Urvil Patel"
+    ],
+    "ALL-ROUNDER": [
+      "Jack Edwards",
+      "Jamie Overton",
+      "Liam Livingstone",
+      "Ramakrishna Ghosh",
+      "Shivam Dube"
+    ],
+    "BOWLER": [
+      "Akeal Hosein",
+      "Anshul Kamboj",
+      "Gurjapneet Singh",
+      "Mukesh Choudhary",
+      "Noor Ahmad",
+      "Rahul Chahar",
+      "Shreyas Gopal"
+    ]
+  },
+  "DC": {
+    "BATTER": [
+      "Ashutosh Sharma",
+      "David Miller",
+      "Prithvi Shaw",
+      "Sameer Rizvi"
+    ],
+    "WICKETKEEPER": [
+      "KL Rahul",
+      "Rishabh Pant",
+      "Tristan Stubbs"
+    ],
+    "ALL-ROUNDER": [
+      "Axar Patel",
+      "Madhav Tiwari",
+      "Tripurana Vijay",
+      "Vipraj Nigam"
+    ],
+    "BOWLER": [
+      "Auqib Dar",
+      "Kyle Jamieson",
+      "Lungi Ngidi",
+      "Mukesh Kumar",
+      "Zeeshan Ansari"
+    ]
+  },
+  "GT": {
+    "BATTER": [
+      "Sai Sudharsan",
+      "Shubman Gill"
+    ],
+    "WICKETKEEPER": [
+      "Anuj Rawat",
+      "Jos Buttler",
+      "Kumar Kushagra",
+      "Tom Banton"
+    ],
+    "ALL-ROUNDER": [
+      "Glenn Phillips",
+      "Jason Holder",
+      "Arshad Khan",
+      "Nishant Sindhu",
+      "Rahul Tewatia",
+      "Washington Sundar",
+      "Suryansh Shedge"
+    ],
+    "BOWLER": [
+      "Ashok Sharma",
+      "Harshal Patel",
+      "Jayant Yadav",
+      "Kagiso Rabada",
+      "Manav Suthar",
+      "Mohammad Siraj",
+      "Prasidh Krishna",
+      "Sai Kishore",
+      "Rashid Khan"
+    ]
+  },
+  "KKR": {
+    "BATTER": [
+      "Angkrish Raghuvanshi",
+      "Manish Pandey",
+      "Rinku Singh",
+      "Rovman Powell",
+      "Sarthak Ranjan"
+    ],
+    "WICKETKEEPER": [
+      "Finn Allen",
+      "Tim Seifert"
+    ],
+    "ALL-ROUNDER": [
+      "Anukul Roy",
+      "Cameron Green",
+      "Ramandeep Singh",
+      "Sunil Narine"
+    ],
+    "BOWLER": [
+      "Harshit Rana",
+      "Kartik Tyagi",
+      "Prashant Solanki",
+      "Saurabh Dubey",
+      "Vaibhav Arora",
+      "Varun Chakaravarthy"
+    ]
+  },
+  "LSG": {
+    "BATTER": [
+      "Abdul Samad",
+      "Aiden Markram",
+      "Akshat Raghuwanshi",
+      "Ayush Badoni"
+    ],
+    "WICKETKEEPER": [
+      "Josh Inglis",
+      "Mukul Choudhary",
+      "Nicholas Pooran"
+    ],
+    "ALL-ROUNDER": [
+      "Arjun Tendulkar",
+      "Arshin Kulkarni",
+      "Sam Curran",
+      "Shahbaz Ahmed"
+    ],
+    "BOWLER": [
+      "Akash Singh",
+      "Digvesh Rathi",
+      "Kuldeep Yadav",
+      "Mayank Yadav",
+      "Mohsin Khan",
+      "Prince Yadav"
+    ]
+  },
+  "MI": {
+    "BATTER": [
+      "Rohit Sharma",
+      "Sherfane Rutherford",
+      "Suryakumar Yadav",
+      "Tilak Varma"
+    ],
+    "WICKETKEEPER": [
+      "Quinton de Kock",
+      "Ryan Rickelton"
+    ],
+    "ALL-ROUNDER": [
+      "Corbin Bosch",
+      "Mitchell Santner",
+      "Naman Dhir",
+      "Raj Angad Bawa",
+      "Shardul Thakur",
+      "Will Jacks"
+    ],
+    "BOWLER": [
+      "Arshdeep Singh",
+      "Ashwani Kumar",
+      "Jasprit Bumrah",
+      "Raghu Sharma"
+    ]
+  },
+  "PBKS": {
+    "BATTER": [
+      "Harnoor Pannu",
+      "Priyansh Arya",
+      "Shashank Singh",
+      "Shreyas Iyer"
+    ],
+    "WICKETKEEPER": [
+      "Prabhsimran Singh",
+      "Vishnu Vinod"
+    ],
+    "ALL-ROUNDER": [
+      "Azmatullah Omarzai",
+      "Cooper Connolly",
+      "Hardik Pandya",
+      "Harpreet Brar",
+      "Marcus Stoinis",
+      "Musheer Khan"
+    ],
+    "BOWLER": [
+      "Ben Dwarshuis",
+      "Gurnoor Singh Brar",
+      "Vyshak Vijaykumar",
+      "Xavier Bartlett",
+      "Yash Thakur",
+      "Yuzvendra Chahal"
+    ]
+  },
+  "RR": {
+    "BATTER": [
+      "Aman Rao Perala",
+      "Riyan Parag",
+      "Shubham Dubey",
+      "Vaibhav Sooryavanshi",
+      "Yashasvi Jaiswal"
+    ],
+    "WICKETKEEPER": [
+      "Dhruv Jurel",
+      "Lhuan-dre Pretorius"
+    ],
+    "ALL-ROUNDER": [
+      "Dasun Shanaka",
+      "Donovan Ferreira",
+      "Ravindra Jadeja"
+    ],
+    "BOWLER": [
+      "Brijesh Sharma",
+      "Jofra Archer",
+      "Manimaran Siddharth",
+      "Mohammed Shami",
+      "Nandre Burger",
+      "Ravi Bishnoi",
+      "Sandeep Sharma",
+      "Sushant Mishra",
+      "Yash Raj Punja"
+    ]
+  },
+  "RCB": {
+    "BATTER": [
+      "Devdutt Padikkal",
+      "Rajat Patidar",
+      "Tim David",
+      "Virat Kohli"
+    ],
+    "WICKETKEEPER": [
+      "Jitesh Sharma",
+      "Jordan Cox",
+      "Phil Salt"
+    ],
+    "ALL-ROUNDER": [
+      "Kanishk Chouhan",
+      "Krunal Pandya",
+      "Romario Shepherd",
+      "Venkatesh Iyer"
+    ],
+    "BOWLER": [
+      "Abhinandan Singh",
+      "Bhuvneshwar Kumar",
+      "Jacob Duffy",
+      "Josh Hazlewood",
+      "Nuwan Thushara",
+      "Rasikh Dar",
+      "Suyash Sharma",
+      "Vicky Ostwal",
+      "Yash Dayal"
+    ]
+  },
+  "SRH": {
+    "BATTER": [
+      "Aniket Verma",
+      "Smaran Ravichandran"
+    ],
+    "WICKETKEEPER": [
+      "Heinrich Klaasen",
+      "Ishan Kishan",
+      "Salil Arora"
+    ],
+    "ALL-ROUNDER": [
+      "Abhishek Sharma",
+      "Brydon Carse",
+      "Harsh Dubey",
+      "Nitish Kumar Reddy",
+      "Shivang Kumar"
+    ],
+    "BOWLER": [
+      "Eshan Malinga",
+      "Khaleel Ahmed",
+      "Krains Fuletra",
+      "Nathan Ellis",
+      "Pat Cummins",
+      "Praful Hinge",
+      "Sakib Hussain",
+      "T Natarajan"
+    ]
+  }
+}

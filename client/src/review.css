@@ -1,0 +1,71 @@
+.headshot{width:82px;height:94px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-content:center;justify-items:center;animation:reveal .45s ease-out;position:relative;text-shadow:0 2px 5px #0008}
+.headshot img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 22%}
+.headshot strong{font-size:28px;letter-spacing:-1px}
+.gold{box-shadow:0 0 0 2px #ffc862,0 0 22px #efac4166}
+.silver{box-shadow:0 0 0 2px #cfdaea,0 0 18px #c9dbee55}
+@keyframes reveal{from{opacity:.2;transform:translateY(10px) scale(.92)}}
+.credit{font-size:11px;color:#aabedc;overflow-wrap:anywhere;margin:6px 0}
+.credit span{display:block}
+summary{cursor:pointer}
+.settings{margin:8px 0;font-size:13px}
+.settings summary{padding:12px;background:#213653;border-radius:10px;width:fit-content}
+.settings form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:12px}
+.settings label{flex:1;margin:0;text-transform:capitalize;min-width:85px;font-size:12px}
+.settings input{padding:6px}
+.reviewing{grid-template-columns:minmax(0,1.35fr) minmax(465px,1fr);grid-template-rows:1fr auto}
+.reviewing .theatre{min-height:320px}
+.reviewing .controls{align-self:start}
+.reviewing .athlete{padding:18px}
+.reviewing .offer{opacity:1;background:#263f5d;color:#def0ff;font-size:16px}
+.reviewing .limit{display:none}
+.reviewbase{font-size:14px;font-weight:700;color:#ffda8b;margin:5px 0}
+.review-title,.formline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.review-title{margin-top:10px}
+.review table{margin:8px 0 12px;font-variant-numeric:tabular-nums;width:100%;font-size:12px;text-align:right}
+.review th{color:#c4d4ea;font-size:11px}
+.review td,.review th{padding:5px 0;border-bottom:1px solid #ffffff1a}
+.review th:first-child{text-align:left}
+.formline{justify-content:start}
+.formline span{border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700}
+.good{background:#12473b;color:#8bf5bd}
+.mid{background:#583b1e;color:#ffce87}
+.poor{background:#582637;color:#ffb5ba}
+.review p{font-size:12px;margin-top:6px}
+.fit{padding:10px 12px;background:#07162f99;border-radius:10px;margin-top:9px;font-size:13px}
+.fit strong{color:#bafd66}
+.reviewing dl{margin:4px 0;padding:3px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.reviewing dl div{font-size:11px;gap:3px}
+.reviewing.flat{grid-template-columns:1.3fr 1fr}
+@media(max-width:940px){
+.broadcast.reviewing{grid-template-columns:1fr;grid-template-rows:auto}
+.reviewing .theatre{min-height:0}
+.reviewing.flat .theatre{display:none}
+.reviewing .athlete{padding:14px}
+.headshot{width:66px;height:77px}
+.reviewing .controls{flex-wrap:wrap}
+.reviewing .controls .settings{order:5;margin:0;width:100%}
+.reviewing .controls .settings summary{padding:7px}
+.reviewing dl{gap:0 7px}
+.review table{font-size:11px}
+.review th{font-size:10px}
+.reviewing .offer{font-size:14px}
+.reviewing .controls button{padding:7px 5px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.headshot{animation:none}}
+.basic{margin:8px 0;border-top:1px solid #ffffff17}
+.basic>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff17;font-size:13px}
+.basic strong{color:#afc4df;font-weight:500}
+.basic span{text-align:right;font-weight:650}
+.reviewing .headshot{width:106px;height:122px}
+.reviewing .theatre{min-height:0;aspect-ratio:1.78;align-self:start;width:100%}
+.reviewing .controls{align-self:start}
+.reviewing.flat .theatre{aspect-ratio:auto}
+.reviewing dl{display:flex;justify-content:space-between;flex-wrap:wrap}
+.reviewing dl div{gap:6px}
+@media(max-width:620px){
+  .reviewing .headshot{width:87px;height:101px}
+  .basic>div{font-size:12px;gap:5px}
+}
+.arena .reviewing button.offer:disabled{background:#223b58;color:#d8eeff;opacity:1;font-size:16px;border:1px solid #48678b}
+.arena .controls button.primary{background:#bafd66;color:#162311}
+@media(max-width:620px){.arena .reviewing button.offer:disabled{font-size:14px;min-height:50px}}

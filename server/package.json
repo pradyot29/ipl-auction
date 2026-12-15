@@ -1,0 +1,12 @@
+{
+  "name": "@ipl/server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5",
+    "socket.io": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5"
+  }
+}

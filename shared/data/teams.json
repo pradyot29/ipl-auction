@@ -1,0 +1,112 @@
+[
+  {
+    "code": "LSG",
+    "name": "Lucknow Super Giants",
+    "primaryColor": "#0057E2",
+    "secondaryColor": "#FECC00",
+    "purseLakh": 5085,
+    "players": 17,
+    "maxPlayers": 25,
+    "slots": 8,
+    "overseasSlots": 4
+  },
+  {
+    "code": "KKR",
+    "name": "Kolkata Knight Riders",
+    "primaryColor": "#3A225D",
+    "secondaryColor": "#F7D54E",
+    "purseLakh": 4165,
+    "players": 17,
+    "maxPlayers": 25,
+    "slots": 8,
+    "overseasSlots": 3
+  },
+  {
+    "code": "SRH",
+    "name": "Sunrisers Hyderabad",
+    "primaryColor": "#EE7429",
+    "secondaryColor": "#221F21",
+    "purseLakh": 4015,
+    "players": 18,
+    "maxPlayers": 25,
+    "slots": 7,
+    "overseasSlots": 3
+  },
+  {
+    "code": "DC",
+    "name": "Delhi Capitals",
+    "primaryColor": "#2561AE",
+    "secondaryColor": "#D71921",
+    "purseLakh": 3950,
+    "players": 16,
+    "maxPlayers": 25,
+    "slots": 9,
+    "overseasSlots": 4
+  },
+  {
+    "code": "MI",
+    "name": "Mumbai Indians",
+    "primaryColor": "#004B8D",
+    "secondaryColor": "#FFD141",
+    "purseLakh": 3260,
+    "players": 16,
+    "maxPlayers": 25,
+    "slots": 9,
+    "overseasSlots": 2
+  },
+  {
+    "code": "CSK",
+    "name": "Chennai Super Kings",
+    "primaryColor": "#F9CD05",
+    "secondaryColor": "#1D418C",
+    "purseLakh": 2805,
+    "players": 19,
+    "maxPlayers": 25,
+    "slots": 6,
+    "overseasSlots": 2
+  },
+  {
+    "code": "RR",
+    "name": "Rajasthan Royals",
+    "primaryColor": "#074EA2",
+    "secondaryColor": "#C3A11F",
+    "purseLakh": 2705,
+    "players": 19,
+    "maxPlayers": 25,
+    "slots": 6,
+    "overseasSlots": 3
+  },
+  {
+    "code": "PBKS",
+    "name": "Punjab Kings",
+    "primaryColor": "#DD1F2D",
+    "secondaryColor": "#FFFFFF",
+    "purseLakh": 2460,
+    "players": 18,
+    "maxPlayers": 25,
+    "slots": 7,
+    "overseasSlots": 3
+  },
+  {
+    "code": "RCB",
+    "name": "Royal Challengers Bengaluru",
+    "primaryColor": "#EC2028",
+    "secondaryColor": "#2B2A29",
+    "purseLakh": 1415,
+    "players": 20,
+    "maxPlayers": 25,
+    "slots": 5,
+    "overseasSlots": 1
+  },
+  {
+    "code": "GT",
+    "name": "Gujarat Titans",
+    "primaryColor": "#1B2133",
+    "secondaryColor": "#DBBE6E",
+    "purseLakh": 875,
+    "players": 22,
+    "maxPlayers": 25,
+    "slots": 3,
+    "overseasSlots": 2
+  }
+]

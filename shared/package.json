@@ -1,0 +1,7 @@
+{
+  "name": "@ipl/shared",
+  "private": true,
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}

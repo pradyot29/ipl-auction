@@ -1,0 +1,68 @@
+.booth,.sound,.between,.result-head,.shortlist button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.booth{background:#102239;padding:8px 14px;border-radius:12px;border:1px solid #2d4667;margin-bottom:12px}
+.comment{display:flex;align-items:center;gap:12px;min-width:0}
+.comment span{display:block;animation:announce .32s ease-out;font-weight:650;font-size:15px}
+@keyframes announce{from{transform:translateX(8px);opacity:.2}}
+.sound{flex-shrink:0}
+.sound input{padding:0;width:96px;accent-color:#bafd66;margin:0}
+.sound button{font-size:12px;padding:7px 10px;min-height:36px}
+.sound button[aria-pressed=true]{color:#bafd66}
+.shortlist{border:1px solid #3a4d69;padding:12px 16px;border-radius:12px;margin-bottom:12px}
+.shortlist summary,.watch,.shortlist button[aria-pressed=true]{color:#ffcf6d;font-weight:bold}
+.shortlist>button{margin:8px 0}
+.shortlist>div{max-height:295px;overflow:auto}
+.shortlist>div button{background:#11213a;text-align:left;width:100%;margin:4px 0}
+.shortlist button p{font-weight:400;font-size:12px}
+.arena .starred{border-color:#ffd473;box-shadow:0 0 20px #ffbb3422}
+.watch{font-size:11px;letter-spacing:.13em;margin-bottom:12px}
+.broadcast{position:relative}
+.intro{grid-column:1/-1;grid-row:1/3;z-index:2;display:grid;text-align:center;place-content:center;background:repeating-linear-gradient(-45deg,#ffffff04 0 2px,transparent 2px 18px),radial-gradient(ellipse at top,#254578,#081225);border-radius:18px;border:1px solid #395883;min-height:260px;padding:28px;animation:announce .45s ease-out}
+.broadcast:has(.intro) .athlete,.broadcast:has(.intro) .theatre{display:none}
+.broadcast:has(.intro) .controls{grid-row:3;grid-column:1/-1}
+.intro h2{font-size:clamp(28px,5vw,58px);margin:14px 0}
+.rank-toggle{margin-top:14px}
+.results{margin:18px 0}
+.result-head{background:linear-gradient(110deg,#243d68,#111c33);padding:24px;border-radius:18px;gap:18px;margin-bottom:12px}
+.result-head>div{min-width:0;overflow-wrap:anywhere}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:12px;margin:16px 0}
+.results-grid article{min-width:0;font-size:14px;padding:16px;overflow-wrap:anywhere}
+.results-grid p{margin:8px 0;font-size:13px}
+.between{font-size:13px}
+.mix{display:flex;gap:2px;border-radius:5px;overflow:hidden;height:12px;margin:12px 0 6px}
+.results details{padding:10px 0}
+.results summary{color:#bafd66}
+.results details>div{margin:12px 0}
+.results a{color:#bcfa7c}
+@media(max-width:940px){
+.booth,.result-head{align-items:stretch;flex-direction:column}
+.sound{justify-content:start}
+.sound input{flex:1}
+.comment{flex-wrap:wrap;gap:4px}
+.comment span{font-size:13px}
+.arena .controls{display:flex;flex-wrap:wrap}
+.arena .controls button{white-space:normal;min-width:84px}
+.hotkey{display:none}
+}
+@media(prefers-reduced-motion:reduce){.comment span,.intro{animation:none}}
+.graphics label{display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap;cursor:pointer;font-size:inherit}
+.lost{position:sticky;top:0;z-index:25;padding:12px;background:#703620;color:white;border:1px solid #f39a69;border-radius:10px}
+@media(max-width:620px){
+  .scorebar{grid-template-columns:minmax(0,1fr) auto}
+  .scorebar .graphics{flex-wrap:wrap;justify-content:end;max-width:114px}
+  .graphics label{min-height:28px}
+  .scorebar .brand{flex-wrap:wrap}
+  .scorebar .settitle{grid-column:1/3;grid-row:2;padding-right:54px}
+  .scorebar .timer{grid-column:2;grid-row:2}
+  .identity>div,.comment,.teamrow,.reviewing .fit,.arena .result-head>div{min-width:0;overflow-wrap:anywhere}
+  .arena .identity .headshot{flex:none}
+  .arena .controls{display:grid;grid-template-columns:1fr 1fr}
+  .arena .controls button{width:100%;margin:0}
+  .arena .controls .settings{grid-column:1/-1}
+  .arena .settings form{flex-wrap:wrap}
+  .arena .controls .settings summary{padding:12px}
+  .arena .sound button{min-height:44px}
+  .arena .sound input{min-width:0}
+  .arena .teamrow{min-height:46px}
+  .arena .viewport .live{max-width:85%}
+  .arena .limit{overflow-wrap:anywhere}
+}
