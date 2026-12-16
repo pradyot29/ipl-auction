@@ -55,16 +55,20 @@ function Squad({s,t,close,send,name}:Pick<Props,'s'|'send'|'name'> & {t:Franchis
   </dialog>
 }
 
-function defaultLow(){
-  const pref=localStorage.getItem('ipl-low')
-  if(pref!==null) return pref==='true'
-  return matchMedia('(max-width: 760px), (pointer: coarse), (prefers-reduced-motion: reduce)').matches ||
-    /Android|iPhone|iPad/i.test(navigator.userAgent) || !window.WebGL2RenderingContext
+function mobileDevice(){
+  return matchMedia('(max-width: 760px), (pointer: coarse)').matches ||
+    /Android|iPhone|iPad/i.test(navigator.userAgent)
 }
 
 export default function Game({s,name,connected,send,offset}:Props){
-  const [low,setLow]=useState(defaultLow)
-  const [lite,setLite]=useState(()=>matchMedia('(max-width: 760px), (pointer: coarse)').matches)
+  const [mobile]=useState(mobileDevice)
+  // On mobile, a manual switch to 2D applies only until the next launch.
+  const [low,setLow]=useState(()=>{
+    if(mobile)return false
+    const pref=localStorage.getItem('ipl-low')
+    return pref===null?matchMedia('(prefers-reduced-motion: reduce)').matches:pref==='true'
+  })
+  const [lite,setLite]=useState(mobile)
   const [selected,select]=useState<TeamCode>()
   const [failed,fail]=useState(false)
   const g=s.game
@@ -123,7 +127,7 @@ export default function Game({s,name,connected,send,offset}:Props){
         <h3>Set {p.setNo} – {setName(p.setCode)} ({p.setCode})</h3></>:<h3>Auction complete</h3>}</div>
       <div className="graphics">
         {!low&&<label><input type="checkbox" checked={lite} onChange={e=>setLite(e.target.checked)}/>3D Lite</label>}
-        <label><input type="checkbox" checked={low} onChange={e=>{setLow(e.target.checked);fail(false);localStorage.setItem('ipl-low',String(e.target.checked))}}/>Low graphics</label>
+        <label><input type="checkbox" checked={low} onChange={e=>{setLow(e.target.checked);fail(false);if(!mobile)localStorage.setItem('ipl-low',String(e.target.checked))}}/>Low graphics</label>
       </div>
       {!done&&<Timer s={s} offset={offset}/>}
     </header>
@@ -139,7 +143,7 @@ export default function Game({s,name,connected,send,offset}:Props){
         {low&&<div className="flat-seats">{g.teams.map(t=><button key={t.code} className={lead===t?'lit':''}
           onClick={()=>select(t.code)}><Badge t={t}/></button>)}</div>}
         {!low&&<div className="viewport">
-          <SceneGuard fallback={fallback}><Suspense fallback={<div className="loading">Opening auction hall…</div>}><Hall key={String(lite)} lite={lite} g={g} fallback={fallback} reduce={()=>lite?fallback():setLite(true)}/></Suspense></SceneGuard>
+          <SceneGuard fallback={fallback}><Suspense fallback={<div className="loading">Opening auction hall…</div>}><Hall key={String(lite)} lite={lite} g={g} fallback={fallback} reduce={()=>{if(!lite)setLite(true);else if(!mobile)fallback()}}/></Suspense></SceneGuard>
           <span className="live">{g.paused?'Ⅱ PAUSED':'● LIVE'} &nbsp; / &nbsp; AUCTION HALL</span>
         </div>}
         {!stamp&&<div className="call">{status}</div>}
